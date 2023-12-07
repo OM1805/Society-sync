@@ -1,0 +1,53 @@
+/* Dark Blue Theme with Beautiful Colors */
+body {
+    background-color: #15202b;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #1a2331;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+
+nav {
+    background-color: #232f3e;
+    text-align: center;
+    padding: 10px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-around;
+}
+
+nav a, button {
+    text-decoration: none;
+    color: #fff;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
+    background-color: #1a2331;
+}
+
+nav a:hover, button:hover {
+    background-color: #15202b;
+}
+
+section {
+    background-color: #1a2331;
+    color: #fff;
+    padding: 20px;
+}
+
+footer {
+    text-align: center;
+    background-color: #232f3e;
+    color: #fff;
+    padding: 10px;
+}

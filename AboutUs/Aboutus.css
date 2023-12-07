@@ -1,0 +1,218 @@
+*{padding : auto; margin : 0; box-sizing : border-box;}
+        
+.heading h1{
+    color: #333;
+    font-size: 29px;
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+span {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(4px);
+  }
+  
+  span:nth-child(1) {
+    animation: fade-in 0.8s 0.1s forwards cubic-bezier(0.11, 0, 0.5, 0);
+  }
+  
+  span:nth-child(2) {
+    animation: fade-in 0.8s 0.2s forwards cubic-bezier(0.11, 0, 0.5, 0);
+  }
+  
+  span:nth-child(3) {
+    animation: fade-in 0.8s 0.3s forwards cubic-bezier(0.11, 0, 0.5, 0);
+  }
+  
+  span:nth-child(4) {
+    animation: fade-in 0.8s 0.4s forwards cubic-bezier(0.11, 0, 0.5, 0);
+  }
+  
+  span:nth-child(5) {
+    animation: fade-in 0.8s 0.5s forwards cubic-bezier(0.11, 0, 0.5, 0);
+  }
+  
+  span:nth-child(6) {
+    animation: fade-in 0.8s 0.6s forwards cubic-bezier(0.11, 0, 0.5, 0);
+  }
+  
+  span:nth-child(7) {
+    animation: fade-in 0.8s 0.7s forwards cubic-bezier(0.11, 0, 0.5, 0);
+  }
+  
+  span:nth-child(8) {
+    animation: fade-in 0.8s 0.8s forwards cubic-bezier(0.11, 0, 0.5, 0);
+  }
+  
+ 
+
+  
+  @keyframes fade-in {
+    100% {
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
+        body{
+            background-size:contain;
+            font-family: sans-serif;
+            width: 100%;
+            height: 100vh;
+             background-size: 7,5;
+            background-position: center;
+            font-family: sans-serif;
+             background-image: url('img/greensoc.jpg');
+
+        }
+        nav{
+            width: 100%;
+            height: 100px;
+            color:white; 
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+        /* .logo{
+           font-size: 2em; 
+           letter-spacing: 2px;
+        } */
+        .menu a{
+            text-decoration: none;
+            color: white;
+            padding: 10px 10px;
+            font-size: 20px;    
+        }
+        .menu a:before{
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width:0%;
+            height:100%;
+            border-bottom: 2px solid indianred;
+            transition: 0.4s linear; 
+        }
+        /* .menu a:hover:before{
+            width:90%;
+        } */
+        .Login a{
+            text-decoration: none;
+            color: white;
+            padding: 10px 10px;
+            font-size: 20px; 
+            background: indianred;
+            border-radius: 8px;
+            display: flex;
+            margin-left: 500px;
+        }
+        .Signup a{
+            text-decoration: none;
+            color: white;
+            padding: 10px 10px;
+            font-size: 20px; 
+            background: indianred;
+            border-radius: 8px;
+        }
+        .content{
+            width: 36%;
+            margin: 50px 0 10px;
+            position: relative;
+            top: 30%;
+            left:30%;
+            transform: translate(-50%,-50%);
+            color: white;
+        }
+        .content span{
+            letter-spacing: 5px;
+        }
+        .content h1{
+            font-size: 3.5em;
+        }
+        /* .bl_img{
+            display: flex;
+            align-items: right;
+            width: 50%;
+        } */
+        *{
+             margin:0px;
+            
+            padding:0px;
+            
+            box-sizing: border-box;
+            
+            font-family: "Arial", sans-serif;
+            
+            }
+            
+            .hero{
+            
+            
+            overflow: hidden; }
+            .container{
+            
+            display: flex;
+            
+            justify-content: center;
+            
+            align-items: center;
+            
+            width:90%;
+            
+            margin:65px auto;
+            }
+            .hero-content{
+                flex: 1;
+                width: 100%;
+                margin: 0px 25px;
+                margin-bottom: 20px;
+                animation: fadeInUp 2s ease;
+            }
+            .hero-content h1{
+                font-size: 3.5em;
+                padding: auto;
+            }
+            .hero-content h2{
+                font-size: 38px;
+                margin-bottom: 20px;
+                padding: auto;
+                color:#333;
+            }
+            .hero-content p{
+                font-size: 24px;
+                line-height: 1.5;
+                margin-bottom: 35px;
+                color:#666;
+            }
+            
+            .hero-image{
+                flex: 1;
+                width: 600px;
+                margin: auto;
+                animation: fadeInUpRight 2s ease;
+            }
+            img{
+                width: 100%;
+                height: auto;
+                border-radius: 10px;
+            }
+
+            @keyframes fadeInUp {
+                0% {
+                    opacity: 0;
+                    transform: translateY(50px);
+                }
+                100% {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            @keyframes fadeInUpRight{
+                0% {
+                    opacity: 0;
+                    transform: translateX(-50px);
+                }
+                 100%{
+                    opacity: 1;
+                    transform: translateX(0);}}
+                   
