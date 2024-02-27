@@ -1,3 +1,21 @@
+<?php
+include("../database/connection.php");
+include("../session/session_start.php");
+include("../session/session_check.php");
+
+// User Delete Button
+if (isset($_GET['action'], $_GET['id']) && $_GET['action'] == 'delete') {
+  $id = $_GET['id'];
+  $sql = "DELETE FROM user WHERE id = $id";
+  $result = $conn->query($sql);
+  if ($result) {
+    $_SESSION['success'] = 'Users Data has been removed';
+  } else {
+    $_SESSION['error'] = 'Error removing user data';
+  }
+  header('location:user.php');
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,7 +23,7 @@
   <!-- Required meta tags -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <title>Skydash Admin</title>
+  <title>Society Sync</title>
   <!-- plugins:css -->
   <link rel="stylesheet" href="vendors/feather/feather.css">
   <link rel="stylesheet" href="vendors/ti-icons/css/themify-icons.css">
@@ -18,16 +36,15 @@
   <!-- End plugin css for this page -->
   <!-- inject:css -->
   <link rel="stylesheet" href="css/vertical-layout-light/style.css">
-  <!-- endinject -->
-  <link rel="shortcut icon" href="images/favicon.png" />
 </head>
+
 <body>
   <div class="container-scroller">
     <!-- partial:partials/_navbar.html -->
     <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
       <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
-        <a class="navbar-brand brand-logo mr-5" href="index.html"><img src="images/logo.svg" class="mr-2" alt="logo"/></a>
-        <a class="navbar-brand brand-logo-mini" href="index.html"><img src="images/logo-mini.svg" alt="logo"/></a>
+        <a class="navbar-brand brand-logo mr-5" href="index.php"><img src="../img/synclogo.png" class="mr-2" alt="logo" /></a>
+        <a class="navbar-brand brand-logo-mini" href="index.php"><img src="../img/earthsoc.jpg" alt="logo" /></a>
       </div>
       <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
         <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
@@ -96,14 +113,14 @@
           </li>
           <li class="nav-item nav-profile dropdown">
             <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
-              <img src="images/faces/face28.jpg" alt="profile"/>
+              <img src="images/faces/face28.jpg" alt="profile" />
             </a>
             <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="profileDropdown">
               <a class="dropdown-item">
                 <i class="ti-settings text-primary"></i>
                 Settings
               </a>
-              <a class="dropdown-item">
+              <a class="dropdown-item" href="../login/logout.php">
                 <i class="ti-power-off text-primary"></i>
                 Logout
               </a>
@@ -128,8 +145,12 @@
         <div id="theme-settings" class="settings-panel">
           <i class="settings-close ti-close"></i>
           <p class="settings-heading">SIDEBAR SKINS</p>
-          <div class="sidebar-bg-options selected" id="sidebar-light-theme"><div class="img-ss rounded-circle bg-light border mr-3"></div>Light</div>
-          <div class="sidebar-bg-options" id="sidebar-dark-theme"><div class="img-ss rounded-circle bg-dark border mr-3"></div>Dark</div>
+          <div class="sidebar-bg-options selected" id="sidebar-light-theme">
+            <div class="img-ss rounded-circle bg-light border mr-3"></div>Light
+          </div>
+          <div class="sidebar-bg-options" id="sidebar-dark-theme">
+            <div class="img-ss rounded-circle bg-dark border mr-3"></div>Dark
+          </div>
           <p class="settings-heading mt-2">HEADER SKINS</p>
           <div class="color-tiles mx-0 px-4">
             <div class="tiles success"></div>
@@ -228,7 +249,9 @@
               <p class="text-gray mb-0 ">Call Sarah Graves</p>
             </div>
           </div>
-          
+          <!-- To do section tab ends -->
+          <!--  -->
+          <!-- chat tab ends -->
         </div>
       </div>
       <!-- partial -->
@@ -236,132 +259,43 @@
       <nav class="sidebar sidebar-offcanvas" id="sidebar">
         <ul class="nav">
           <li class="nav-item">
-            <a class="nav-link" href="index.html">
+            <a class="nav-link" href="index.php">
               <i class="icon-grid menu-icon"></i>
               <span class="menu-title">Dashboard</span>
             </a>
           </li>
-          <!-- <li class="nav-item">
-            <a class="nav-link" data-toggle="collapse" href="#ui-basic" aria-expanded="false" aria-controls="ui-basic">
-              <i class="icon-layout menu-icon"></i>
-              <span class="menu-title">UI Elements</span>
-              <i class="menu-arrow"></i>
-            </a>
-            <div class="collapse" id="ui-basic">
-              <ul class="nav flex-column sub-menu">
-                <li class="nav-item"> <a class="nav-link" href="pages/ui-features/buttons.html">Buttons</a></li>
-                <li class="nav-item"> <a class="nav-link" href="pages/ui-features/dropdowns.html">Dropdowns</a></li>
-                <li class="nav-item"> <a class="nav-link" href="pages/ui-features/typography.html">Typography</a></li>
-              </ul>
-            </div>
-          </li>
           <li class="nav-item">
-            <a class="nav-link" data-toggle="collapse" href="#form-elements" aria-expanded="false" aria-controls="form-elements">
-              <i class="icon-columns menu-icon"></i>
-              <span class="menu-title">Form elements</span>
-              <i class="menu-arrow"></i>
-            </a>
-            <div class="collapse" id="form-elements">
-              <ul class="nav flex-column sub-menu">
-                <li class="nav-item"><a class="nav-link" href="pages/forms/basic_elements.html">Basic Elements</a></li>
-              </ul>
-            </div>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" data-toggle="collapse" href="#charts" aria-expanded="false" aria-controls="charts">
-              <i class="icon-bar-graph menu-icon"></i>
-              <span class="menu-title">Charts</span>
-              <i class="menu-arrow"></i>
-            </a>
-            <div class="collapse" id="charts">
-              <ul class="nav flex-column sub-menu">
-                <li class="nav-item"> <a class="nav-link" href="pages/charts/chartjs.html">ChartJs</a></li>
-              </ul>
-            </div>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" data-toggle="collapse" href="#tables" aria-expanded="false" aria-controls="tables">
-              <i class="icon-grid-2 menu-icon"></i>
-              <span class="menu-title">Tables</span>
-              <i class="menu-arrow"></i>
-            </a>
-            <div class="collapse" id="tables">
-              <ul class="nav flex-column sub-menu">
-                <li class="nav-item"> <a class="nav-link" href="pages/tables/basic-table.html">Basic table</a></li>
-              </ul>
-            </div>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" data-toggle="collapse" href="#icons" aria-expanded="false" aria-controls="icons">
-              <i class="icon-contract menu-icon"></i>
-              <span class="menu-title">Icons</span>
-              <i class="menu-arrow"></i>
-            </a>
-            <div class="collapse" id="icons">
-              <ul class="nav flex-column sub-menu">
-                <li class="nav-item"> <a class="nav-link" href="pages/icons/mdi.html">Mdi icons</a></li>
-              </ul>
-            </div>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" data-toggle="collapse" href="#auth" aria-expanded="false" aria-controls="auth">
-              <i class="icon-head menu-icon"></i>
-              <span class="menu-title">User Pages</span>
-              <i class="menu-arrow"></i>
-            </a>
-            <div class="collapse" id="auth">
-              <ul class="nav flex-column sub-menu">
-                <li class="nav-item"> <a class="nav-link" href="pages/samples/login.html"> Login </a></li>
-                <li class="nav-item"> <a class="nav-link" href="pages/samples/register.html"> Register </a></li>
-              </ul>
-            </div>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" data-toggle="collapse" href="#error" aria-expanded="false" aria-controls="error">
-              <i class="icon-ban menu-icon"></i>
-              <span class="menu-title">Error pages</span>
-              <i class="menu-arrow"></i>
-            </a>
-            <div class="collapse" id="error">
-              <ul class="nav flex-column sub-menu">
-                <li class="nav-item"> <a class="nav-link" href="pages/samples/error-404.html"> 404 </a></li>
-                <li class="nav-item"> <a class="nav-link" href="pages/samples/error-500.html"> 500 </a></li>
-              </ul>
-            </div>
-          </li>
-           -->
-          <li class="nav-item">
-            <a class="nav-link" href="User.html">
+            <a class="nav-link" href="index.php">
               <i class="icon-grid menu-icon"></i>
               <span class="menu-title">User</span>
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="Admin_Maintanence.html">
+            <a class="nav-link" href="Admin_Maintanence.php">
               <i class="icon-grid menu-icon"></i>
               <span class="menu-title">Maintanence</span>
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="Admin_expense.html">
+            <a class="nav-link" href="Admin_expense.php">
               <i class="icon-grid menu-icon"></i>
               <span class="menu-title">Expenses</span>
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="Admin_visitor.html">
+            <a class="nav-link" href="Admin_visitor.php">
               <i class="icon-grid menu-icon"></i>
               <span class="menu-title">Visitor</span>
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="Admin_complain.html">
+            <a class="nav-link" href="Admin_complain.php">
               <i class="icon-grid menu-icon"></i>
               <span class="menu-title">Complaint</span>
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="Admin_event.html">
+            <a class="nav-link" href="Admin_event.php">
               <i class="icon-grid menu-icon"></i>
               <span class="menu-title">Event</span>
             </a>
@@ -369,149 +303,139 @@
         </ul>
       </nav>
       <!-- partial -->
+      <?php
+      $sql = "SELECT * FROM user WHERE email = '$_SESSION[username]'";
+      $result = mysqli_query($conn, $sql);
+      $row = mysqli_fetch_assoc($result);
+      ?>
       <div class="main-panel">
         <div class="content-wrapper">
           <div class="row">
             <div class="col-md-12 grid-margin">
               <div class="row">
                 <div class="col-12 col-xl-8 mb-4 mb-xl-0">
-                  <h3 class="font-weight-bold"> Chairman Name-</h3>
-                  <h6 class="font-weight-normal mb-0">Login ID-  </h6>
-                  
+                  <h3 class="font-weight-bold"> Chairman Name-<?php echo $row['name']; ?></h3>
                 </div>
-                
+
                 <div class="col-12 col-xl-4">
-                 <div class="justify-content-end d-flex">
-                  
-                 </div>
+                  <div class="justify-content-end d-flex">
+                  </div>
                 </div>
               </div>
-              
+
             </div>
           </div>
+          <?php
+          $sql = "SELECT COUNT(*) AS total_users FROM user WHERE role='user'";
+          $result = mysqli_query($conn, $sql);
+          $row = mysqli_fetch_assoc($result);
+          ?>
           <div class="col-md-6 grid-margin transparent">
             <div class="row">
-                <div class="col-md-6 mb-4 stretch-card transparent">
-                  <div class="card card-tale">
-                   <a href="Admin_Maintanence.html"> <div class="card-body">
-                      <p class="mb-4" style="color: azure;" >Fund</p>
-                      <p class="fs-30 mb-2" style="color: azure;">---</p>
-                      <p style="color: azure;">Total Fund</p>
-                    </div></a>
+              <div class="col-md-6 mb-4 stretch-card transparent">
+                <div class="card card-dark-blue">
+                  <div class="card-body">
+                    <p class="mb-4">Users</p>
+                    <p class="fs-30 mb-2"><?php echo implode($row); ?></p>
+                    <p>--</p>
                   </div>
-                </div>
-                <div class="col-md-6 mb-4 stretch-card transparent">
-                  <div class="card card-dark-blue">
-                    <a href="Admin_expense.html">
-                    <div class="card-body">
-                      <p class="mb-4" style="color: azure;">Expenses</p>
-                      <p class="fs-30 mb-2" style="color: azure;">---</p>
-                      <small style="color: azure;">Total expenses of ths month</small>
-                     
-                    </div></a>
-                  </div>
-                </div>
-              </div>
-          </div>
-          
-         
-          <div class="row"><div class="col-md-12 grid-margin stretch-card">
-            <div class="card">
-              <div class="card-body">
-                <p class="card-title mb-0">Maintanence</p>
-                <div class="table-responsive">
-                  <table class="table table-striped table-borderless">
-                    <thead>
-                      <tr>
-                        <th>User</th>
-                        <th>Amount</th>
-                        <th>Date</th>
-                        <th>Status</th>
-                      </tr>  
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>Patel om</td>
-                        <td class="font-weight-bold">400/-</td>
-                        <td>21 Sep 2018</td>
-                        <td class="font-weight-medium"><div class="badge badge-success">Completed</div></td>
-                      </tr>
-                      <tr>
-                        <td>Pranjal patel</td>
-                        <td class="font-weight-bold">300/-</td>
-                        <td>13 Jun 2018</td>
-                        <td class="font-weight-medium"><div class="badge badge-success">Completed</div></td>
-                      </tr>
-                      <tr>
-                        <td>rushi raval</td>
-                        <td class="font-weight-bold">551/-</td>
-                        <td>28 Sep 2018</td>
-                        <td class="font-weight-medium"><div class="badge badge-warning">Pending</div></td>
-                      </tr>
-                      <tr>
-                        <td>rishit shah</td>
-                        <td class="font-weight-bold">500/-</td>
-                        <td>30 Jun 2018</td>
-                        <td class="font-weight-medium"><div class="badge badge-warning">Pending</div></td>
-                      </tr>
-                      <tr>
-                        <td>Ajay raval</td>
-                        <td class="font-weight-bold">781/-</td>
-                        <td>01 Nov 2018</td>
-                        <td class="font-weight-medium"><div class="badge badge-danger">Cancelled</div></td>
-                      </tr>
-                       <!-- <tr>
-                        <td>Referral Marketing</td>
-                        <td class="font-weight-bold">$283</td>
-                        <td>20 Mar 2018</td>
-                        <td class="font-weight-medium"><div class="badge badge-warning">Pending</div></td>
-                      </tr> -->
-                      <!-- <tr>
-                        <td>Social media marketing</td>
-                        <td class="font-weight-bold">$897</td>
-                        <td>26 Oct 2018</td>
-                        <td class="font-weight-medium"><div class="badge badge-success">Completed</div></td>
-                      </tr> -->
-                    </tbody>
-                  </table>
                 </div>
               </div>
             </div>
           </div>
-           
+
+
+          <div class="row">
+            <div class="col-md-12 grid-margin stretch-card">
+              <div class="card">
+                <div class="card-body">
+                  <p class="card-title mb-0">Users</p>
+                  <div class="table-responsive">
+                    <table class="table table-striped table-borderless">
+                      <thead>
+                        <tr>
+                          <th>Name</th>
+                          <th>Email</th>
+                          <th>Flat_No</th>
+                          <th></th>
+                          <th></th>
+                          <th>Action</th>
+                          <th><a href="add_user.php"><button type="button" class="btn btn-success">Add</button></a></th>
+                        </tr>
+                      </thead>
+                      <!-- User Table Data -->
+                      <?php
+                      $sql = "SELECT u.id, u.name, u.email, CONCAT(f.flat_number, ' - ', f.block_number) AS flat_block FROM user AS u JOIN flats AS f ON u.id = f.id WHERE u.role='user'";
+                      $result = $conn->query($sql);
+                      ?>
+                      <tbody>
+                        <?php
+                          if ($result->num_rows > 0) {
+                            // output data of each row
+                            while ($row = $result->fetch_assoc()) {
+                                echo "<tr>";
+                                echo "<td>" . $row["name"] . "</td>";
+                                echo "<td class='font-weight-bold'>" . $row["email"] . "</td>";
+                                echo "<td>" . $row["flat_block"] . "</td>";
+                                echo "<td><button type='button' class='btn btn-primary'>Edit</button></td>";
+                                echo "<td>";
+                                echo "<td><button type='button' class='btn btn-danger delete-btn' data-id='" . $row["id"] . "'>Delete</button></td>";
+                                echo "</form>";
+                                echo "</td>";
+                                echo "<td> </td>";
+                                echo "</tr>";
+                            }
+                        } else {
+                            echo "0 results";
+                        }
+                        ?>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          
-         
-        <!-- partial -->
+
+
+          <!-- partial -->
+        </div>
+        <!-- main-panel ends -->
       </div>
-      <!-- main-panel ends -->
-    </div>   
-    <!-- page-body-wrapper ends -->
-  </div>
-  <!-- container-scroller -->
+      <!-- page-body-wrapper ends -->
+    </div>
+    <!-- container-scroller -->
 
-  <!-- plugins:js -->
-  <script src="vendors/js/vendor.bundle.base.js"></script>
-  <!-- endinject -->
-  <!-- Plugin js for this page -->
-  <script src="vendors/chart.js/Chart.min.js"></script>
-  <script src="vendors/datatables.net/jquery.dataTables.js"></script>
-  <script src="vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
-  <script src="js/dataTables.select.min.js"></script>
+    <!-- plugins:js -->
+    <script src="vendors/js/vendor.bundle.base.js"></script>
+    <!-- endinject -->
+    <!-- Plugin js for this page -->
+    <script src="vendors/chart.js/Chart.min.js"></script>
+    <script src="vendors/datatables.net/jquery.dataTables.js"></script>
+    <script src="vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+    <script src="js/dataTables.select.min.js"></script>
 
-  <!-- End plugin js for this page -->
-  <!-- inject:js -->
-  <script src="js/off-canvas.js"></script>
-  <script src="js/hoverable-collapse.js"></script>
-  <script src="js/template.js"></script>
-  <script src="js/settings.js"></script>
-  <script src="js/todolist.js"></script>
-  <!-- endinject -->
-  <!-- Custom js for this page-->
-  <script src="js/dashboard.js"></script>
-  <script src="js/Chart.roundedBarCharts.js"></script>
-  <!-- End custom js for this page-->
+    <!-- End plugin js for this page -->
+    <!-- inject:js -->
+    <script src="js/off-canvas.js"></script>
+    <script src="js/hoverable-collapse.js"></script>
+    <script src="js/template.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/todolist.js"></script>
+    <!-- endinject -->
+    <!-- Custom js for this page-->
+    <script src="js/dashboard.js"></script>
+    <script src="js/Chart.roundedBarCharts.js"></script>
+    <!-- End custom js for this page-->
 </body>
+<script>
+  $(document).ready(function() {
+    $(document).on('click', '.delete-btn', function() {
+      if (confirm("Are you sure you want to remove this Users data?")) {
+        window.location.href = 'User.php?action=delete&id=' + $(this).data('id') + '';
+      }
+    });
+  });
+</script>
 
 </html>
-
