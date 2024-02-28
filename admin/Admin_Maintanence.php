@@ -328,6 +328,7 @@ include("../session/session_check.php");
                   </a>
                 </div>
               </div>
+              
               <?php 
               $sql = "SELECT SUM(amount) AS total_expense FROM expenses WHERE MONTH(date) = MONTH(CURRENT_DATE()) AND YEAR(date) = YEAR(CURRENT_DATE())";
               $result = mysqli_query($conn, $sql);
@@ -348,18 +349,21 @@ include("../session/session_check.php");
                 </div>
               </div>
               <div class="col-md-6 mb-4 stretch-card transparent">
-                <div class="card card-light-danger">
+              <div class="card card-light-danger">
                   <a href="Admin_expense.php">
                     <div class="card-body">
-                      <a href="example.pdf" download="example.pdf">
-                      <p class="mb-4" style="color: rgb(252, 255, 240);">Download</p>
-                      <p class="fs-30 mb-2" style="color: rgb(252, 255, 240);"></p>
+                    <a href="example.pdf" download="example.pdf">
+                    <p class="mb-4" style="color: rgb(252, 255, 240);">Download</p>
+                    <p class="fs-30 mb-2" style="color: rgb(252, 255, 240);"></p>
                       <small style="color: rgb(252, 255, 240);"></small>
                         </a>
+  
+
                     </div>
                   </a>
                 </div>
               </div>
+              
             </div>
           </div>
           <!-- Maintanence Table -->

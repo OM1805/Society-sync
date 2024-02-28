@@ -303,12 +303,13 @@ include("../session/session_check.php");
                 <div class="card-body">
                   <h4 class="card-title"> Total Expenses</h4>
                   <p class="card-description">
-                    Expenses
+                     <a href="add_expense.php"><button type="button" class="btn btn-success">Add</button></a>
                   </p>
                   <div class="table-responsive pt-3" >
-                    <table class="table table-bordered">
+                    <table class="table table-striped table-bordered">
                       <thead>
                         <tr>
+                      
 
                           <th>
                             #
@@ -331,7 +332,8 @@ include("../session/session_check.php");
                           <th>
                             Total
                           </th>
-                          <a href="add_expense.php"><button type="button" class="btn btn-success">Add</button></a>
+                        
+                        
                         </tr>
                       </thead>
                       <tbody>

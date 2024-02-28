@@ -334,7 +334,12 @@ include("../session/session_check.php");
               <div class="card">
                 <div class="card-body">
                   <p class="card-title mb-0">Complaints</p>
-                  <div class="table-responsive" > 
+                 
+                  <p class="card-description pt-3">
+                  <button type="button" class="btn btn-danger">Delete</button>
+                  </p>
+                  
+                  <div class="table-responsive pt-3" > 
                     <table class="table table-striped table-borderless">
                       <thead>
                         <tr>
@@ -360,7 +365,7 @@ include("../session/session_check.php");
                             echo "<td>" . $row["description"] . "</td>";
                             echo "<td class='font-weight-medium'><div class='badge badge-" . ($row["status"] == 'Pending' ? 'warning' : 'success') . "'>" . ucfirst($row["status"]) . "</div></td>";
                             echo "<td>" . $row["created_at"] . "</td>";
-                            echo "<td><a href='resolve_complaint.php?id=" . $row["id"] . "'>Resolve</a></td>";
+                            echo "<td><a href='complain_resolve.php?id=" . $row["id"] . "'>Resolve</a></td>";
                             echo "</tr>";
                           }
                         } else {

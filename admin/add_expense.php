@@ -334,31 +334,28 @@
                         </div>
                       </div>
                       <div class="form-group row">
-                        <label class="col-sm-3 col-form-label">Membership</label>
+                        <label class="col-sm-3 col-form-label">Payment</label>
                         <div class="col-sm-4">
                             <div class="form-check">
                                 <label class="form-check-label">
                                     <input type="radio" class="form-check-input" name="membershipRadios" id="membershipRadios1" value="" checked>
-                                    Free
-                                </label>
-                            </div>
-                        </div>
-                        <div class="col-sm-5">
-                            <div class="form-check">
-                                <label class="form-check-label">
-                                    <input type="radio" class="form-check-input" name="membershipRadios" id="membershipRadios2" value="option2">
-                                    Professional
-                                </label>
-                            </div>
-                        </div>
-                        <div class="col-sm-5"> <!-- Adjust the column width as needed -->
-                            <div class="form-check">
-                                <label class="form-check-label">
-                                    <input type="radio" class="form-check-input" name="membershipRadios" id="membershipRadios3" value="cash">
                                     Cash
                                 </label>
                             </div>
                         </div>
+                        <div class="col-sm-4">
+                            <div class="form-check">
+                                <label class="form-check-label">
+                                    <input type="radio" class="form-check-input" name="membershipRadios" id="membershipRadios2" value="option2">
+                                    Online
+                                </label>
+                                
+                            </div>
+                            
+                        </div>
+
+                       
+
                     </div>
                     <div class="form-group row">
                         <label for="exampleInputUsername2" class="col-sm-3 col-form-label">Payee</label>
@@ -367,12 +364,8 @@
                         </div>
                       </div>
                       
-                      <div class="form-check form-check-flat form-check-primary">
-                        <label class="form-check-label">
-                          <input type="checkbox" class="form-check-input">
-                          Remember me
-                        </label>
-                      </div>
+                   
+                       
                       <button type="submit" class="btn btn-primary mr-2">Submit</button>
                       <button class="btn btn-light">Cancel</button>
                     </form>
