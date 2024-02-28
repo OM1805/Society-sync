@@ -365,7 +365,8 @@ include("../session/session_check.php");
           $sql = "SELECT b.id, b.bill_title, u.name, f.flat_number, f.block_number, b.amount, b.month, b.paid_amount, b.created_at, b.status
           FROM bills AS b
           JOIN flats AS f ON b.flat_id = f.id
-          JOIN user AS u ON f.id = u.id";
+          JOIN user AS u ON f.id = u.id
+          WHERE b.category = 'maintenance'";
           $result = mysqli_query($conn, $sql);
           ?>
           <div class="row">
