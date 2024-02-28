@@ -6,13 +6,25 @@ include("../session/session_check.php");
 // User Delete Button
 if (isset($_GET['action'], $_GET['id']) && $_GET['action'] == 'delete') {
   $id = $_GET['id'];
-  $sql = "DELETE FROM user WHERE id = $id";
-  $result = $conn->query($sql);
-  if ($result) {
-    $_SESSION['success'] = 'Users Data has been removed';
+  
+  // SQL query to delete from user table
+  $sql_user = "DELETE FROM user WHERE id = $id";
+  $result_user = $conn->query($sql_user);
+  
+  if ($result_user) {
+    // SQL query to delete from allotments table
+    $sql_allotment = "DELETE FROM allotments WHERE user_id = $id";
+    $result_allotment = $conn->query($sql_allotment);
+    
+    if ($result_allotment) {
+      $_SESSION['success'] = 'Users Data has been removed';
+    } else {
+      $_SESSION['error'] = 'Error removing allotment data';
+    }
   } else {
     $_SESSION['error'] = 'Error removing user data';
   }
+  
   header('location:user.php');
 }
 ?>
@@ -365,7 +377,11 @@ if (isset($_GET['action'], $_GET['id']) && $_GET['action'] == 'delete') {
                       </thead>
                       <!-- User Table Data -->
                       <?php
-                      $sql = "SELECT u.id, u.name, u.email, CONCAT(f.flat_number, ' - ', f.block_number) AS flat_block FROM user AS u JOIN flats AS f ON u.id = f.id WHERE u.role='user'";
+                      $sql = "SELECT u.id, u.name, u.email, CONCAT(f.flat_number, ' - ', f.block_number) AS flat_block 
+                      FROM user AS u 
+                      JOIN allotments AS a ON u.id = a.user_id 
+                      JOIN flats AS f ON a.flat_id = f.id 
+                      WHERE u.role='user'";
                       $result = $conn->query($sql);
                       ?>
                       <tbody>

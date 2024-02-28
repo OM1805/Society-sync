@@ -364,10 +364,11 @@ include("../session/session_check.php");
           </div>
           <!-- Maintanence Table -->
           <?php
-          $sql = "SELECT b.id, b.bill_title, u.name, f.flat_number, f.block_number, b.amount, b.month, b.paid_amount, b.created_at, b.status
+          $sql = "SELECT b.id, b.bill_title, u.name, CONCAT(f.block_number, '-', f.flat_number) AS flat_block, b.amount, b.month, b.paid_amount, DATE(b.created_at) AS created_at, b.status
           FROM bills AS b
           JOIN flats AS f ON b.flat_id = f.id
-          JOIN user AS u ON f.id = u.id";
+          JOIN user AS u ON f.id = u.id
+          WHERE b.category = 'maintenance'";
           $result = mysqli_query($conn, $sql);
           ?>
           <div class="row">
@@ -380,8 +381,8 @@ include("../session/session_check.php");
                       <thead>
                         <tr>
                           <th>User</th>
-                          <th>Flat_No</th>
-                          <th>Block_No</th>
+                          <th>Description</th>
+                          <th>Flat Number</th>
                           <th>Amount</th>
                           <th>Date</th>
                           <th>Status</th>
@@ -395,8 +396,8 @@ include("../session/session_check.php");
                           while ($row = mysqli_fetch_assoc($result)) {
                             echo "<tr>";
                             echo "<td>" . $row["name"] . "</td>";
-                            echo "<td>" . $row["flat_number"] . "</td>";
-                            echo "<td>" . $row["block_number"] . "</td>";
+                            echo "<td>" . $row["bill_title"] . "</td>";
+                            echo "<td>" . $row["flat_block"] . "</td>";
                             echo "<td>" . $row["amount"] . "</td>";
                             echo "<td>" . $row["created_at"] . "</td>";
                             echo "<td class='font-weight-medium'><div class='badge badge-" . ($row["status"] == 'paid' ? 'success' : 'danger') . "'>" . ucfirst($row["status"]) . "</div></td>";

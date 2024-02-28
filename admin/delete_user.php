@@ -1,23 +1,28 @@
-<?php
+<?php 
 include("../database/connection.php");
 include("../session/session_start.php");
 include("../session/session_check.php");
 
 if (isset($_POST['delete'])) {
     $user_id = $_POST['user_id'];
+    
     // SQL query to delete user
-    $sql = "DELETE FROM admin WHERE admin_id = $user_id";
-    $result = $conn->query($sql);
+    $sql_user = "DELETE FROM user WHERE id = $user_id";
+    
     // Execute the query
-    if ($conn->query($sql) === TRUE) {
-        header("Location: ../admin/user.php");
+    if ($conn->query($sql_user) === TRUE) {
+        // SQL query to delete allotment
+        $sql_allotment = "DELETE FROM allotments WHERE user_id = $user_id";
+        
+        // Execute the query
+        if ($conn->query($sql_allotment) === TRUE) {
+            // Refresh the page
+            header("Refresh:0");
+        } else {
+            echo "Error deleting allotment: " . $conn->error;
+        }
     } else {
         echo "Error deleting user: " . $conn->error;
     }
-
-    $conn->close();
 }
-
 ?>
-
-
