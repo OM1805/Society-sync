@@ -278,6 +278,12 @@
               <span class="menu-title">Event</span>
             </a>
           </li>
+          <li class="nav-item">
+            <a class="nav-link" href="Admin_servent.php">
+              <i class="icon-grid menu-icon"></i>
+              <span class="menu-title">Servant</span>
+            </a>
+          </li>
         </ul>
       </nav>
       <!-- partial -->
@@ -327,17 +333,20 @@
     				</div>
     								<div class="row mb-3">
     					<div class="col-md-4"><b>Status</b></div>
-    					<div class="col-md-8"><span class="badge bg-success">Resolved</span></div>
+    					<div class="col-md-6">
+              <select name="status" id="cars">
+                  <option value="Resolved" class="btn btn-success btn-rounded btn-fw">Resolved</option>
+                  <option value="Pending" class="btn btn-warning btn-rounded btn-fw">Pending</option>
+                  <option value="In-progress" class="btn btn-info btn-rounded btn-fw">In-progress</option>
+                  
+              </select>
+                
+              </div>
     				</div>
-    
-    				
-    							<div class="row mb-3">
-    								<div class="col-md-4"><b>Master Comment</b></div>
-    								<div class="col-md-8">
-    							<p><b>Comment Date &amp; Time</b> - 2023-02-27 11:04:20<br><b>Comment</b> - Testing Master in process comment</p><p><b>Comment Date &amp; Time</b> - 2023-02-27 11:06:06<br><b>Comment</b> - Testing Master Resolved Comment</p></div>
-    							</div>
     							
+                  <button type="button" class="btn btn-primary btn-rounded btn-fw">Submit</button>
     			</div>
+          
     		</div>
     	</div>
            
