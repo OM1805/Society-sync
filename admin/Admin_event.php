@@ -279,6 +279,12 @@
               <span class="menu-title">Event</span>
             </a>
           </li>
+          <li class="nav-item">
+            <a class="nav-link" href="Admin_servent.php">
+              <i class="icon-grid menu-icon"></i>
+              <span class="menu-title">Servant</span>
+            </a>
+          </li>
         </ul>
       </nav>
       <!-- partial -->
@@ -329,6 +335,7 @@
                             <th>Contact</th>
                             <th>date</th>
                             <th>time</th>
+                            <th>status</th>
                     
                           </tr>  
                           
@@ -343,18 +350,24 @@
                             <td> 88667645 </td>
                             <td>1-2-24</td>
                             <td>2-3pm</td>
+                            <td class='font-weight-medium'>
+                             <div class='badge badge-warning'>
+                                <a href="" style="color:black"> Disapproved</a>
+                                 </div>
+                            </td>
                             
                            
                           </tr>
   
                           <tr>
                             <td>2</td>
-                            <td>Patel om</td>
+                            <td><a href="event_details.php">patel om</a></td>
                             <td class="font-weight-bold">c_403</td>
                             <td>family function</td>
                             <td> 88667645 </td>
                             <td>9-3-24</td>
                             <td>2-10pm</td>
+</tr> 
                           
                             
                           
