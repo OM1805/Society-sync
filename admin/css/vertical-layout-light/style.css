@@ -9232,9 +9232,14 @@ pre code {
 
 .row {
   display: flex;
+<<<<<<< HEAD
   flex-wrap: nowrap;
+=======
+>>>>>>> 61a422e9286899f701b2c7e59a0fa4e1dc9e44db
   margin-right: -15px;
   margin-left: -15px;
+  flex-wrap: nowrap;
+
 }
 
 .no-gutters {

@@ -1,3 +1,26 @@
+<?php
+include("../database/connection.php");
+include("../session/session_start.php");
+include("../session/session_check.php");
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $date = mysqli_real_escape_string($conn, $_POST['meetingDate']);
+    $category = mysqli_real_escape_string($conn, $_POST['category']);
+    $description = mysqli_real_escape_string($conn, $_POST['description']);
+    $amount = mysqli_real_escape_string($conn, $_POST['amount']);
+    $payment = mysqli_real_escape_string($conn, $_POST['payment']);
+    $payee = mysqli_real_escape_string($conn, $_POST['payee']);
+
+    $sql_insert = "INSERT INTO expenses (`date`, category, description, amount, payment_method, payee) VALUES ('$date', '$category', '$description', '$amount', '$payment', '$payee')";
+    if ($conn->query($sql_insert) !== TRUE) {
+        echo "Error: " . $sql_insert . "<br>" . $conn->error;
+    }
+
+    header("Location: Admin_expense.php");
+    exit;
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -21,6 +44,7 @@
   <!-- endinject -->
   <link rel="shortcut icon" href="images/favicon.png" />
 </head>
+
 <body>
   <div class="container-scroller">
     <!-- partial:partials/_navbar.html -->
@@ -96,7 +120,7 @@
           </li>
           <li class="nav-item nav-profile dropdown">
             <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
-              <img src="images/faces/face28.jpg" alt="profile"/>
+              <img src="images/faces/face28.jpg" alt="profile" />
             </a>
             <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="profileDropdown">
               <a class="dropdown-item">
@@ -128,8 +152,12 @@
         <div id="theme-settings" class="settings-panel">
           <i class="settings-close ti-close"></i>
           <p class="settings-heading">SIDEBAR SKINS</p>
-          <div class="sidebar-bg-options selected" id="sidebar-light-theme"><div class="img-ss rounded-circle bg-light border mr-3"></div>Light</div>
-          <div class="sidebar-bg-options" id="sidebar-dark-theme"><div class="img-ss rounded-circle bg-dark border mr-3"></div>Dark</div>
+          <div class="sidebar-bg-options selected" id="sidebar-light-theme">
+            <div class="img-ss rounded-circle bg-light border mr-3"></div>Light
+          </div>
+          <div class="sidebar-bg-options" id="sidebar-dark-theme">
+            <div class="img-ss rounded-circle bg-dark border mr-3"></div>Dark
+          </div>
           <p class="settings-heading mt-2">HEADER SKINS</p>
           <div class="color-tiles mx-0 px-4">
             <div class="tiles success"></div>
@@ -228,7 +256,7 @@
               <p class="text-gray mb-0 ">Call Sarah Graves</p>
             </div>
           </div>
-      
+
         </div>
       </div>
       <!-- partial -->
@@ -288,130 +316,116 @@
               <div class="row">
                 <div class="col-12 col-xl-8 mb-4 mb-xl-0">
                   <h3 class="font-weight-bold"> User Name Name-</h3>
-                  <h6 class="font-weight-normal mb-0">Login ID-  </h6>
+                  <h6 class="font-weight-normal mb-0">Login ID- </h6>
                 </div>
                 <div class="col-12 col-xl-4">
-                 <div class="justify-content-end d-flex">
-                  
-                 </div>
+                  <div class="justify-content-end d-flex">
+
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-            
-              
+
+
           <div class="row">
             <div class="col-md-12 grid-margin stretch-card">
-                <div class="card">
-                  <div class="card-body">
-                    <h4 class="card-title">Expences</h4>
-                    <p class="card-description">
-                     Write the information of your Society Expences
-                    </p>
-                    <form class="forms-sample">
-                        <div class="form-group row">
-                            <label for="meetingDate" class="col-sm-3 col-form-label">Date</label>
-                            <div class="col-sm-9">
-                                <input type="date" class="form-control" id="meetingDate" name="meetingDate">
-                            </div>
-                          </div>
-                      <div class="form-group row">
-                        <label for="exampleInputUsername2" class="col-sm-3 col-form-label">Category</label>
-                        <div class="col-sm-9">
-                          <input type="text" class="form-control" id="exampleInputUsername2" placeholder="Category">
-                        </div>
+              <div class="card">
+                <div class="card-body">
+                  <h4 class="card-title">Expences</h4>
+                  <p class="card-description">
+                    Write the information of your Society Expences
+                  </p>
+                  <form class="forms-sample" method="post">
+                    <div class="form-group row">
+                      <label for="meetingDate" class="col-sm-3 col-form-label">Date</label>
+                      <div class="col-sm-9">
+                        <input type="date" class="form-control" id="meetingDate" name="meetingDate">
                       </div>
-                      <div class="form-group row">
-                        <label for="exampleTextarea1"  class="col-sm-3 col-form-label">Description</label>
-                        <div class="col-sm-9">
-                            <textarea class="form-control" id="exampleTextarea1" rows="4"></textarea>
-                        </div>
-                      </div>
-                      <div class="form-group row">
-                        <label for="exampleInputMobile" class="col-sm-3 col-form-label">Amount</label>
-                        <div class="col-sm-9">
-                          <input type="text" class="form-control" id="exampleInputMobile" placeholder="Amount">
-                        </div>
-                      </div>
-                      <div class="form-group row">
-                        <label class="col-sm-3 col-form-label">Membership</label>
-                        <div class="col-sm-4">
-                            <div class="form-check">
-                                <label class="form-check-label">
-                                    <input type="radio" class="form-check-input" name="membershipRadios" id="membershipRadios1" value="" checked>
-                                    Free
-                                </label>
-                            </div>
-                        </div>
-                        <div class="col-sm-5">
-                            <div class="form-check">
-                                <label class="form-check-label">
-                                    <input type="radio" class="form-check-input" name="membershipRadios" id="membershipRadios2" value="option2">
-                                    Professional
-                                </label>
-                            </div>
-                        </div>
-                        <div class="col-sm-5"> <!-- Adjust the column width as needed -->
-                            <div class="form-check">
-                                <label class="form-check-label">
-                                    <input type="radio" class="form-check-input" name="membershipRadios" id="membershipRadios3" value="cash">
-                                    Cash
-                                </label>
-                            </div>
-                        </div>
                     </div>
                     <div class="form-group row">
-                        <label for="exampleInputUsername2" class="col-sm-3 col-form-label">Payee</label>
-                        <div class="col-sm-9">
-                          <input type="text" class="form-control" id="exampleInputUsername2" placeholder="Payee">
+                      <label for="category" class="col-sm-3 col-form-label">Category</label>
+                      <div class="col-sm-9">
+                        <input type="text" class="form-control" id="category" name="category" placeholder="Category">
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label for="description" class="col-sm-3 col-form-label">Description</label>
+                      <div class="col-sm-9">
+                        <textarea class="form-control" id="description" name="description" rows="4"></textarea>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label for="amount" class="col-sm-3 col-form-label">Amount</label>
+                      <div class="col-sm-9">
+                        <input type="text" class="form-control" id="amount" name="amount" placeholder="Amount">
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-sm-3 col-form-label">Payment</label>
+                      <div class="col-sm-4">
+                        <div class="form-check">
+                          <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="payment" id="payment1" value="Cash" checked>
+                            Cash
+                          </label>
                         </div>
                       </div>
-                      
-                      <div class="form-check form-check-flat form-check-primary">
-                        <label class="form-check-label">
-                          <input type="checkbox" class="form-check-input">
-                          Remember me
-                        </label>
+                      <div class="col-sm-4">
+                        <div class="form-check">
+                          <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="payment" id="payment2" value="Online">
+                            Online
+                          </label>
+                        </div>
                       </div>
-                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
-                      <button class="btn btn-light">Cancel</button>
-                    </form>
-                  </div>
+                    </div>
+                    <div class="form-group row">
+                      <label for="payee" class="col-sm-3 col-form-label">Payee</label>
+                      <div class="col-sm-9">
+                        <input type="text" class="form-control" id="payee" name="payee" placeholder="Payee">
+                      </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                    <button class="btn btn-light" onclick="event.preventDefault(); window.location.href='Admin_expense.php';">Cancel</button>
+                  </form>
                 </div>
               </div>
-           
+            </div>
+
           </div>
-          
-         
-        <!-- partial -->
+
+
+          <!-- partial -->
+        </div>
+        <!-- main-panel ends -->
       </div>
-      <!-- main-panel ends -->
-    </div>   
-    <!-- page-body-wrapper ends -->
-  </div>
-  <!-- container-scroller -->
+      <!-- page-body-wrapper ends -->
+    </div>
+    <!-- container-scroller -->
 
-  <!-- plugins:js -->
-  <script src="vendors/js/vendor.bundle.base.js"></script>
-  <!-- endinject -->
-  <!-- Plugin js for this page -->
-  <script src="vendors/chart.js/Chart.min.js"></script>
-  <script src="vendors/datatables.net/jquery.dataTables.js"></script>
-  <script src="vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
-  <script src="js/dataTables.select.min.js"></script>
+    <!-- plugins:js -->
+    <script src="vendors/js/vendor.bundle.base.js"></script>
+    <!-- endinject -->
+    <!-- Plugin js for this page -->
+    <script src="vendors/chart.js/Chart.min.js"></script>
+    <script src="vendors/datatables.net/jquery.dataTables.js"></script>
+    <script src="vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+    <script src="js/dataTables.select.min.js"></script>
 
-  <!-- End plugin js for this page -->
-  <!-- inject:js -->
-  <script src="js/off-canvas.js"></script>
-  <script src="js/hoverable-collapse.js"></script>
-  <script src="js/template.js"></script>
-  <script src="js/settings.js"></script>
-  <script src="js/todolist.js"></script>
-  <!-- endinject -->
-  <!-- Custom js for this page-->
-  <script src="js/dashboard.js"></script>
-  <script src="js/Chart.roundedBarCharts.js"></script>
-  <!-- End custom js for this page-->
+    <!-- End plugin js for this page -->
+    <!-- inject:js -->
+    <script src="js/off-canvas.js"></script>
+    <script src="js/hoverable-collapse.js"></script>
+    <script src="js/template.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/todolist.js"></script>
+    <!-- endinject -->
+    <!-- Custom js for this page-->
+    <script src="js/dashboard.js"></script>
+    <script src="js/Chart.roundedBarCharts.js"></script>
+    <!-- End custom js for this page-->
 </body>
 
 </html>
