@@ -392,7 +392,7 @@ include("../session/session_check.php");
               <div class="card">
                 <div class="card-body">
                   <p class="card-title mb-0">Maintanence</p>
-                  <div class="table-responsive">
+                  <div class="table-responsive" style="height: 300px; overflow-y: auto;">
                     <table class="table table-striped table-borderless">
                       <thead>
                         <tr>
