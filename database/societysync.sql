@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 27, 2024 at 04:40 AM
+-- Generation Time: Feb 29, 2024 at 04:36 AM
 -- Server version: 10.4.25-MariaDB
 -- PHP Version: 8.1.10
 
@@ -43,7 +43,6 @@ CREATE TABLE `allotments` (
 INSERT INTO `allotments` (`id`, `user_id`, `flat_id`, `move_in_date`, `move_out_date`, `created_at`) VALUES
 (1, 3, 1, '2023-01-01', '0000-00-00', '2023-02-22 07:23:46'),
 (2, 31, 2, '2023-01-01', '0000-00-00', '2023-03-06 07:26:20'),
-(3, 30, 3, '2023-01-01', '0000-00-00', '2023-03-06 07:26:48'),
 (4, 29, 4, '2023-01-01', '0000-00-00', '2023-03-06 07:27:29'),
 (5, 28, 5, '2023-01-01', '0000-00-00', '2023-03-06 07:27:51'),
 (6, 27, 6, '2023-01-01', '0000-00-00', '2023-03-06 07:28:40'),
@@ -71,7 +70,11 @@ INSERT INTO `allotments` (`id`, `user_id`, `flat_id`, `move_in_date`, `move_out_
 (28, 5, 28, '2023-01-01', '0000-00-00', '2023-03-06 07:37:47'),
 (29, 4, 29, '2023-01-01', '0000-00-00', '2023-03-06 07:38:19'),
 (30, 1, 30, '2023-01-01', '0000-00-00', '2023-03-06 07:38:35'),
-(31, 31, 31, '2024-02-23', NULL, '2024-02-23 08:46:38');
+(31, 31, 31, '2024-02-23', NULL, '2024-02-23 08:46:38'),
+(32, 32, 34, '0000-00-00', NULL, '2024-02-27 18:56:01'),
+(34, 33, 35, '2024-02-28', '0000-00-00', '2024-02-28 05:21:04'),
+(45, 44, 3, '2024-02-28', '0000-00-00', '2024-02-28 11:30:46'),
+(46, 45, 37, '2024-02-28', '0000-00-00', '2024-02-28 11:31:01');
 
 -- --------------------------------------------------------
 
@@ -89,17 +92,58 @@ CREATE TABLE `bills` (
   `payment_method` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
   `paid_amount` decimal(10,2) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `status` enum('unpaid','paid') COLLATE utf8_unicode_ci NOT NULL
+  `status` enum('unpaid','paid') COLLATE utf8_unicode_ci NOT NULL,
+  `due_date` date DEFAULT NULL,
+  `category` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 --
 -- Dumping data for table `bills`
 --
 
-INSERT INTO `bills` (`id`, `flat_id`, `bill_title`, `amount`, `month`, `paid_date`, `payment_method`, `paid_amount`, `created_at`, `status`) VALUES
-(3, 1, 'Maintenance Bill for January 2024', '1000.00', '2024-01', '2024-12-02', 'Cash', '1000.00', '2024-12-02 07:26:25', 'paid'),
-(5, 1, 'Maintenance Bill for February 2024', '1500.00', '2024-02', '2024-02-25', 'Cash', '1500.00', '2024-02-25 07:22:06', 'paid'),
-(6, 8, 'Plot Booked for 1st March 2024', '2000.00', '01/03/2024', '2024-02-26', 'Online', '2000.00', '2024-02-23 05:59:36', 'paid');
+INSERT INTO `bills` (`id`, `flat_id`, `bill_title`, `amount`, `month`, `paid_date`, `payment_method`, `paid_amount`, `created_at`, `status`, `due_date`, `category`) VALUES
+(3, 1, 'Maintenance Bill for January 2024', '1000.00', '2024-01', '2024-12-02', 'Cash', '1000.00', '2024-12-02 07:26:25', 'paid', '2024-03-01', 'Maintenance'),
+(5, 1, 'Maintenance Bill for February 2024', '1500.00', '2024-02', '2024-02-25', 'Cash', '1500.00', '2024-02-25 07:22:06', 'paid', '2024-03-01', 'Maintenance'),
+(6, 8, 'Plot Booked for 1st March 2024', '2000.00', '01/03/2024', '2024-02-26', 'Online', '2000.00', '2024-02-23 05:59:36', 'paid', '2024-03-15', 'Event Booking'),
+(7, 1, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(8, 2, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(9, 3, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(10, 4, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(11, 5, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(12, 6, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(13, 7, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(14, 8, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(15, 9, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(16, 10, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(17, 11, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(18, 12, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(19, 13, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(20, 14, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(21, 15, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(22, 16, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(23, 17, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(24, 18, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(25, 19, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(26, 20, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(27, 21, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(28, 22, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(29, 23, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(30, 24, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(31, 25, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(32, 26, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(33, 27, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(34, 28, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(35, 29, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(36, 30, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(37, 31, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(38, 32, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(39, 33, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(40, 34, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(41, 35, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(42, 36, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(43, 37, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(44, 38, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance'),
+(45, 39, 'Maintenance Bill for March 2024 ', '1000.00', 'February', '2024-03-31', NULL, NULL, '2024-02-28 14:20:47', 'unpaid', NULL, 'Maintenance');
 
 -- --------------------------------------------------------
 
@@ -128,18 +172,53 @@ INSERT INTO `complaints` (`id`, `user_id`, `flat_id`, `description`, `status`, `
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `events`
+--
+
+CREATE TABLE `events` (
+  `id` int(11) UNSIGNED NOT NULL,
+  `title` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `description` text CHARACTER SET utf8 COLLATE utf8_unicode_ci DEFAULT NULL,
+  `start_date` datetime NOT NULL,
+  `end_date` datetime DEFAULT NULL,
+  `location` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci DEFAULT NULL,
+  `flat_id` int(11) UNSIGNED DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `category` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `events`
+--
+
+INSERT INTO `events` (`id`, `title`, `description`, `start_date`, `end_date`, `location`, `flat_id`, `created_at`, `updated_at`, `category`) VALUES
+(1, 'Society Annual Celebration', 'Join us for an evening of fun, food, and games!', '2024-03-30 18:00:00', '2024-03-30 22:00:00', 'Community Hall', 1, '2024-02-28 22:12:12', '2024-02-28 22:12:12', 'Social'),
+(2, 'Society Committee Meeting', 'Discussion on upcoming maintenance and security measures.', '2024-04-15 10:00:00', '2024-04-15 12:00:00', 'Meeting Room', 2, '2024-02-28 22:12:12', '2024-02-28 22:12:12', 'Meeting'),
+(3, 'Yoga Session for Residents', 'Led by a certified yoga instructor, suitable for all levels.', '2024-05-05 18:00:00', '2024-05-05 19:00:00', 'Activity Room', 3, '2024-02-28 22:12:12', '2024-02-28 22:12:12', 'Wellness'),
+(4, 'Movie Night under the Stars', 'Bring your blankets and snacks for an outdoor movie screening!', '2024-05-20 20:00:00', '2024-05-20 22:00:00', 'Society Lawn', 4, '2024-02-28 22:12:12', '2024-02-28 22:12:12', 'Social'),
+(5, 'Children\'s Play Day', 'Fun activities and games for children of all ages.', '2024-06-01 10:00:00', '2024-06-01 14:00:00', 'Play Area', 5, '2024-02-28 22:12:12', '2024-02-28 22:12:12', 'Family'),
+(6, 'Gardening Workshop', 'Learn tips and tricks for growing your own vegetables and flowers.', '2024-06-15 11:00:00', '2024-06-15 13:00:00', 'Community Garden', 6, '2024-02-28 22:12:12', '2024-02-28 22:12:12', 'Workshop'),
+(7, 'Pool Maintenance Day', 'Join us for a community effort to clean and maintain the pool.', '2024-07-07 09:00:00', '2024-07-07 12:00:00', 'Swimming Pool Area', 7, '2024-02-28 22:12:12', '2024-02-28 22:12:12', 'Maintenance'),
+(8, 'Society Picnic', 'Pack your lunch and enjoy a day of fun and games in the park!', '2024-07-28 10:00:00', '2024-07-28 17:00:00', 'Nearby Park', 8, '2024-02-28 22:12:12', '2024-02-28 22:12:12', 'Social'),
+(9, 'Blood Donation Camp', 'Help save lives by donating blood at this community event.', '2024-08-10 09:00:00', '2024-08-10 16:00:00', 'Community Hall', 9, '2024-02-28 22:12:12', '2024-02-28 22:12:12', 'Community Service'),
+(10, 'Guest Lecture on Financial Planning', 'Learn valuable tips for managing your finances.', '2024-08-24 18:00:00', '2024-08-24 20:00:00', 'Meeting Room', 10, '2024-02-28 22:12:12', '2024-02-28 22:12:12', 'Workshop');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `expenses`
 --
 
 CREATE TABLE `expenses` (
   `id` int(11) NOT NULL,
   `date` date DEFAULT NULL,
-  `category` varchar(255) DEFAULT NULL,
-  `description` varchar(255) DEFAULT NULL,
+  `category` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `description` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
   `amount` decimal(10,2) DEFAULT NULL,
-  `payment_method` varchar(50) DEFAULT NULL,
-  `payee` varchar(100) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+  `payment_method` varchar(50) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `payee` varchar(100) COLLATE utf8_unicode_ci DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 --
 -- Dumping data for table `expenses`
@@ -155,7 +234,8 @@ INSERT INTO `expenses` (`id`, `date`, `category`, `description`, `amount`, `paym
 (7, '2024-02-05', 'Maintenance', 'Gardening services', '100.00', 'Cash', 'GreenThumb Landscaping'),
 (8, '2024-02-10', 'Repairs', 'Roof repair', '500.00', 'Card', 'Roofing Solutions LLC'),
 (9, '2024-02-15', 'Utilities', 'Water bill', '100.00', 'Cash', 'Water Utility Company'),
-(10, '2024-02-20', 'Amenities', 'Gym equipment maintenance', '250.00', 'Online', 'Fitness Equipment Services');
+(10, '2024-02-20', 'Amenities', 'Gym equipment maintenance', '250.00', 'Online', 'Fitness Equipment Services'),
+(11, '2024-02-28', 'Salary', 'Salary of Security Guard', '1000.00', 'Cash', 'RamuKaka');
 
 -- --------------------------------------------------------
 
@@ -209,7 +289,13 @@ INSERT INTO `flats` (`id`, `flat_number`, `floor`, `block_number`, `flat_type`, 
 (30, '501', 5, 'C', 'Penthouse', '2023-03-06 07:25:32'),
 (31, '101', 1, 'D', '3 BHK Flat', '2024-02-23 08:44:51'),
 (32, '101', 1, 'E', '3 BHK Flat', '2024-02-25 09:38:15'),
-(33, '102', 1, 'E', '3 BHK Flat', '2024-02-25 09:38:30');
+(33, '102', 1, 'E', '3 BHK Flat', '2024-02-25 09:38:30'),
+(34, '103', 1, 'E', '3 BHK Flat', '2024-02-27 18:26:02'),
+(35, '104', 1, 'E', '3 BHK Flat', '2024-02-27 18:26:28'),
+(36, '201', 2, 'E', '3 BHK Flat', '2024-02-28 05:54:37'),
+(37, '202', 2, 'E', '3 BHK Flat', '2024-02-28 05:54:49'),
+(38, '203', 2, 'E', '3 BHK Flat', '2024-02-28 05:55:01'),
+(39, '204', 2, 'E', '3 BHK Flat', '2024-02-28 05:55:11');
 
 -- --------------------------------------------------------
 
@@ -218,7 +304,7 @@ INSERT INTO `flats` (`id`, `flat_number`, `floor`, `block_number`, `flat_type`, 
 --
 
 CREATE TABLE `user` (
-  `id` int(11) UNSIGNED NOT NULL,
+  `id` int(11) NOT NULL,
   `name` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `email` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `password` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
@@ -260,7 +346,11 @@ INSERT INTO `user` (`id`, `name`, `email`, `password`, `role`, `created_at`) VAL
 (27, 'Evelyn Miller', 'evelyn@example.com', 'userpassword', 'user', '2024-02-22 06:40:00'),
 (28, 'Daniel Wilson', 'daniel@example.com', 'userpassword', 'user', '2024-02-22 06:45:00'),
 (29, 'Elena Taylor', 'elena@example.com', 'userpassword', 'user', '2024-02-22 06:50:00'),
-(31, 'Pranjal Patel', 'admin1@gmail.com', '123456', 'admin', '2024-02-23 08:42:32');
+(31, 'Pranjal Patel', 'admin1@gmail.com', '123456', 'admin', '2024-02-23 08:42:32'),
+(32, 'Rushi Raval', 'rushiraval1@gmail.com', '123456', 'user', '2024-02-27 18:56:48'),
+(33, 'Om Patel', 'ompatel1@gmail.com', '123456', 'user', '2024-02-28 05:22:09'),
+(44, 'Ajay Raval', 'ajayraval@gmail.com', 'ajayraval1234', 'user', '2024-02-28 11:30:46'),
+(45, 'Rishit Shah', 'rishitshah1@gmail.com', '987123', 'user', '2024-02-28 11:31:01');
 
 -- --------------------------------------------------------
 
@@ -348,6 +438,13 @@ ALTER TABLE `complaints`
   ADD KEY `flat_id` (`flat_id`);
 
 --
+-- Indexes for table `events`
+--
+ALTER TABLE `events`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `flat_id` (`flat_id`);
+
+--
 -- Indexes for table `expenses`
 --
 ALTER TABLE `expenses`
@@ -386,25 +483,37 @@ ALTER TABLE `visitors`
 -- AUTO_INCREMENT for table `allotments`
 --
 ALTER TABLE `allotments`
-  MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
+  MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=48;
 
 --
 -- AUTO_INCREMENT for table `bills`
 --
 ALTER TABLE `bills`
-  MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=46;
+
+--
+-- AUTO_INCREMENT for table `events`
+--
+ALTER TABLE `events`
+  MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `expenses`
 --
 ALTER TABLE `expenses`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `flats`
 --
 ALTER TABLE `flats`
-  MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
+  MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=40;
+
+--
+-- AUTO_INCREMENT for table `user`
+--
+ALTER TABLE `user`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=47;
 
 --
 -- AUTO_INCREMENT for table `user2`
@@ -426,8 +535,13 @@ ALTER TABLE `bills`
 -- Constraints for table `complaints`
 --
 ALTER TABLE `complaints`
-  ADD CONSTRAINT `complaints_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `complaints_ibfk_2` FOREIGN KEY (`flat_id`) REFERENCES `flats` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `events`
+--
+ALTER TABLE `events`
+  ADD CONSTRAINT `events_ibfk_1` FOREIGN KEY (`flat_id`) REFERENCES `flats` (`id`) ON DELETE SET NULL;
 
 --
 -- Constraints for table `visitors`

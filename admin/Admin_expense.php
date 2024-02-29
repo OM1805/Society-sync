@@ -236,6 +236,18 @@ include("../session/session_check.php");
               <span class="menu-title">Servant</span>
             </a>
           </li>
+          <li class="nav-item">
+            <a class="nav-link" href="Admin_vote.php">
+              <i class="icon-grid menu-icon"></i>
+              <span class="menu-title">Voting Pole</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="Admin_notice.php">
+              <i class="icon-grid menu-icon"></i>
+              <span class="menu-title">Notice</span>
+            </a>
+          </li>
         </ul>
       </nav>
       <!-- partial -->
