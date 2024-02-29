@@ -273,7 +273,7 @@ include("../session/session_check.php");
           </div>
           <!-- Total Funds and Expences -->
           <?php
-          $sql = "SELECT SUM(amount) AS total_fund FROM bills";
+          $sql = "SELECT SUM(amount) AS total_fund FROM bills WHERE STATUS='paid' AND category='maintenance'";
           $result = mysqli_query($conn, $sql);
           $row = mysqli_fetch_assoc($result);
           $total_amount = $row['total_fund'];
@@ -304,7 +304,19 @@ include("../session/session_check.php");
                       <p class="mb-4" style="color: azure;">Expenses</p>
                       <p class="fs-30 mb-2" style="color: azure;">₹<?php echo $total_expense ? $total_expense : '0'; ?></p>
                       <small style="color: azure;">Total expenses of ths month</small>
-
+                    </div>
+                  </a>
+                </div>
+              </div>
+              <div class="col-md-6 mb-4 stretch-card transparent">
+                <div class="card card-light-danger">
+                  <a>
+                    <div class="card-body">
+                      <a id="downloadButton">
+                        <p class="mb-4" style="color: rgb(252, 255, 240);">Download</p>
+                        <p class="fs-30 mb-2" style="color: rgb(252, 255, 240);"></p>
+                        <small style="color: rgb(252, 255, 240);"></small>
+                      </a>
                     </div>
                   </a>
                 </div>
@@ -321,13 +333,13 @@ include("../session/session_check.php");
                 <div class="card-body">
                   <h4 class="card-title"> Total Expenses</h4>
                   <p class="card-description">
-                     <a href="add_expense.php"><button type="button" class="btn btn-success">Add</button></a>
+                    <a href="add_expense.php"><button type="button" class="btn btn-success">Add</button></a>
                   </p>
-                  <div class="table-responsive pt-3" >
+                  <div class="table-responsive pt-3">
                     <table class="table table-striped table-bordered">
                       <thead>
                         <tr>
-                      
+
 
                           <th>
                             #
@@ -350,8 +362,8 @@ include("../session/session_check.php");
                           <th>
                             Total
                           </th>
-                        
-                        
+
+
                         </tr>
                       </thead>
                       <tbody>
@@ -391,7 +403,11 @@ include("../session/session_check.php");
     <!-- page-body-wrapper ends -->
   </div>
   <!-- container-scroller -->
-
+  <script>
+    document.getElementById('downloadButton').addEventListener('click', function() {
+      window.location.href = '../pdf maker/generate_expenses_pdf.php';
+    });
+  </script>
   <!-- plugins:js -->
   <script src="vendors/js/vendor.bundle.base.js"></script>
   <!-- endinject -->

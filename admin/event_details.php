@@ -1,3 +1,8 @@
+<?php
+include("../database/connection.php");
+include("../session/session_start.php");
+include("../session/session_check.php");
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -21,6 +26,7 @@
   <!-- endinject -->
   <link rel="shortcut icon" href="images/favicon.png" />
 </head>
+
 <body>
   <div class="container-scroller">
     <!-- partial:partials/_navbar.html -->
@@ -96,7 +102,7 @@
           </li>
           <li class="nav-item nav-profile dropdown">
             <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
-              <img src="images/faces/face28.jpg" alt="profile"/>
+              <img src="images/faces/face28.jpg" alt="profile" />
             </a>
             <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="profileDropdown">
               <a class="dropdown-item">
@@ -128,8 +134,12 @@
         <div id="theme-settings" class="settings-panel">
           <i class="settings-close ti-close"></i>
           <p class="settings-heading">SIDEBAR SKINS</p>
-          <div class="sidebar-bg-options selected" id="sidebar-light-theme"><div class="img-ss rounded-circle bg-light border mr-3"></div>Light</div>
-          <div class="sidebar-bg-options" id="sidebar-dark-theme"><div class="img-ss rounded-circle bg-dark border mr-3"></div>Dark</div>
+          <div class="sidebar-bg-options selected" id="sidebar-light-theme">
+            <div class="img-ss rounded-circle bg-light border mr-3"></div>Light
+          </div>
+          <div class="sidebar-bg-options" id="sidebar-dark-theme">
+            <div class="img-ss rounded-circle bg-dark border mr-3"></div>Dark
+          </div>
           <p class="settings-heading mt-2">HEADER SKINS</p>
           <div class="color-tiles mx-0 px-4">
             <div class="tiles success"></div>
@@ -142,13 +152,13 @@
         </div>
       </div>
       <div id="right-sidebar" class="settings-panel">
-       
+
         <div class="tab-content" id="setting-content">
           <div class="tab-pane fade show active scroll-wrapper" id="todo-section" role="tabpanel" aria-labelledby="todo-section">
-           
-           
-                 
-             
+
+
+
+
             <h4 class="px-3 text-muted mt-5 font-weight-light mb-0">Events</h4>
             <div class="events pt-4 px-3">
               <div class="wrapper d-flex mb-2">
@@ -167,7 +177,7 @@
               <p class="text-gray mb-0 ">Call Sarah Graves</p>
             </div>
           </div>
-      
+
         </div>
       </div>
       <!-- partial -->
@@ -239,104 +249,106 @@
               <div class="row">
                 <div class="col-12 col-xl-8 mb-4 mb-xl-0">
                   <h3 class="font-weight-bold"> User Name Name-</h3>
-                  <h6 class="font-weight-normal mb-0">Login ID-  </h6>
+                  <h6 class="font-weight-normal mb-0">Login ID- </h6>
                 </div>
                 <div class="col-12 col-xl-4">
-                 <div class="justify-content-end d-flex">
-                  
-                 </div>
+                  <div class="justify-content-end d-flex">
+
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-            
+          <?php
+          $id = $_GET['id']; // get the id from the URL
 
-            
-
-          
-              
+          // Fetch the specific event details
+          $sql = "SELECT events.id, user.name, flats.flat_number, flats.block_number, events.description, events.start_date, events.end_date, events.category, events.attachment
+        FROM events 
+        INNER JOIN allotments ON events.flat_id = allotments.flat_id
+        INNER JOIN user ON allotments.user_id = user.id
+        INNER JOIN flats ON allotments.flat_id = flats.id
+        WHERE events.id = ?";
+          $stmt = $conn->prepare($sql);
+          $stmt->bind_param("i", $id);
+          $stmt->execute();
+          $result = $stmt->get_result();
+          $event = $result->fetch_assoc();
+          ?>
           <div class="row">
             <div class="col-md-12 grid-margin stretch-card">
-                
-            
-    			<div class="card">
-    			<div class="card-header">
-    				<h5 class="card-title mb-3">View event Details</h5>
-    			</div>
-    			<div class="card-body">
-    				<div class="row mb-3">
-    					<div class="col-md-4"><b>User Name</b></div>
-    					<div class="col-md-8">PATEL OM</div>
-    				</div>
-    				<div class="row mb-3">
-    					<div class="col-md-4"><b>Flat Number</b></div>
-    					<div class="col-md-8">A - 101</div>
-    				</div>
-    				<div class="row mb-3">
-    					<div class="col-md-4"><b>Event Details</b></div>
-    					<div class="col-md-8">family function </div>
-    				</div>
-    								<div class="row mb-3">
-    					<div class="col-md-4"><b>Status</b></div>
-    					<div class="col-md-8"><span class="badge bg-success">Approve</span></div>
-    				</div>
-            <div class="row mb-3">
-    					<div class="col-md-4"><b>Time</b></div>
-    					<div class="col-md-8">2-3pm </div>
-    				</div>
-            <div class="row mb-3">
-    					<div class="col-md-4"><b>Date</b></div>
-    					<div class="col-md-8">2-2-24 </div>
-    				</div>
-            <div class="row mb-3">
-    					<div class="col-md-4"><b>User payment Id</b></div>
-    					<div class="col-md-8">om_184 </div>
-    				</div>
-            <div class="row mb-3">
-    					<div class="col-md-4"><b>Download payment recipt</b></div>
-    					<div class="col-md-8"> <a href="example.pdf" download="example.pdf"> download from here</a></div>
-    				</div>
-        
-    
-    				
-    						
-    							
-    			</div>
-    		</div>
-    	</div>
-           
+              <div class="card">
+                <div class="card-header">
+                  <h5 class="card-title mb-3">View event Details</h5>
+                </div>
+                <div class="card-body">
+                  <div class="row mb-3">
+                    <div class="col-md-4"><b>User Name</b></div>
+                    <div class="col-md-8"><?php echo $event["name"]; ?></div>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col-md-4"><b>Flat Number</b></div>
+                    <div class="col-md-8"><?php echo $event["flat_number"]; ?></div>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col-md-4"><b>Event Details</b></div>
+                    <div class="col-md-8"><?php echo $event["description"]; ?></div>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col-md-4"><b>Start Time</b></div>
+                    <div class="col-md-8"><?php echo date('H:i:s', strtotime($event["start_date"])); ?></div>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col-md-4"><b>End Time</b></div>
+                    <div class="col-md-8"><?php echo date('H:i:s', strtotime($event["end_date"])); ?></div>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col-md-4"><b>Start Date</b></div>
+                    <div class="col-md-8"><?php echo date('Y-m-d', strtotime($event["start_date"])); ?></div>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col-md-4"><b>End Date</b></div>
+                    <div class="col-md-8"><?php echo date('Y-m-d', strtotime($event["end_date"])); ?></div>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col-md-4"><b>Download payment receipt</b></div>
+                    <div class="col-md-8">
+                      <a href="<?php echo $event["attachment"]; ?>" download> download from here</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          
-         
-        <!-- partial -->
+          <!-- partial -->
+        </div>
+        <!-- main-panel ends -->
       </div>
-      <!-- main-panel ends -->
-    </div>   
-    <!-- page-body-wrapper ends -->
-  </div>
-  <!-- container-scroller -->
+      <!-- page-body-wrapper ends -->
+    </div>
+    <!-- container-scroller -->
 
-  <!-- plugins:js -->
-  <script src="vendors/js/vendor.bundle.base.js"></script>
-  <!-- endinject -->
-  <!-- Plugin js for this page -->
-  <script src="vendors/chart.js/Chart.min.js"></script>
-  <script src="vendors/datatables.net/jquery.dataTables.js"></script>
-  <script src="vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
-  <script src="js/dataTables.select.min.js"></script>
+    <!-- plugins:js -->
+    <script src="vendors/js/vendor.bundle.base.js"></script>
+    <!-- endinject -->
+    <!-- Plugin js for this page -->
+    <script src="vendors/chart.js/Chart.min.js"></script>
+    <script src="vendors/datatables.net/jquery.dataTables.js"></script>
+    <script src="vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+    <script src="js/dataTables.select.min.js"></script>
 
-  <!-- End plugin js for this page -->
-  <!-- inject:js -->
-  <script src="js/off-canvas.js"></script>
-  <script src="js/hoverable-collapse.js"></script>
-  <script src="js/template.js"></script>
-  <script src="js/settings.js"></script>
-  <script src="js/todolist.js"></script>
-  <!-- endinject -->
-  <!-- Custom js for this page-->
-  <script src="js/dashboard.js"></script>
-  <script src="js/Chart.roundedBarCharts.js"></script>
-  <!-- End custom js for this page-->
+    <!-- End plugin js for this page -->
+    <!-- inject:js -->
+    <script src="js/off-canvas.js"></script>
+    <script src="js/hoverable-collapse.js"></script>
+    <script src="js/template.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/todolist.js"></script>
+    <!-- endinject -->
+    <!-- Custom js for this page-->
+    <script src="js/dashboard.js"></script>
+    <script src="js/Chart.roundedBarCharts.js"></script>
+    <!-- End custom js for this page-->
 </body>
 
 </html>

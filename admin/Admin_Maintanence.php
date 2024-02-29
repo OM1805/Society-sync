@@ -328,7 +328,7 @@ include("../session/session_check.php");
           </div>
           <!-- Total Funds and Expenses -->
           <?php
-          $sql = "SELECT SUM(amount) AS total_fund FROM bills";
+          $sql = "SELECT SUM(amount) AS total_fund FROM bills WHERE STATUS='paid' AND category='maintenance'";
           $result = mysqli_query($conn, $sql);
           $row = mysqli_fetch_assoc($result);
           $total_amount = $row['total_fund'];
@@ -346,20 +346,21 @@ include("../session/session_check.php");
                   </a>
                 </div>
               </div>
-              
-              <?php 
+
+              <?php
               $sql = "SELECT SUM(amount) AS total_expense FROM expenses WHERE MONTH(date) = MONTH(CURRENT_DATE()) AND YEAR(date) = YEAR(CURRENT_DATE())";
               $result = mysqli_query($conn, $sql);
               $row = mysqli_fetch_assoc($result);
               $total_expense = $row['total_expense'];
               ?>
-              
+
               <div class="col-md-6 mb-4 stretch-card transparent">
                 <div class="card card-dark-blue">
                   <a href="Admin_expense.php">
                     <div class="card-body">
                       <p class="mb-4" style="color: azure;">Expenses</p>
-                      <p class="fs-30 mb-2" style="color: azure;">₹<?php echo $total_expense ? $total_expense : '0'; ?></p></p>
+                      <p class="fs-30 mb-2" style="color: azure;">₹<?php echo $total_expense ? $total_expense : '0'; ?></p>
+                      </p>
                       <small style="color: azure;">Total expenses of ths month</small>
 
                     </div>
@@ -367,21 +368,19 @@ include("../session/session_check.php");
                 </div>
               </div>
               <div class="col-md-6 mb-4 stretch-card transparent">
-              <div class="card card-light-danger">
+                <div class="card card-light-danger">
                   <a href="Admin_expense.php">
                     <div class="card-body">
-                    <a href="example.pdf" download="example.pdf">
-                    <p class="mb-4" style="color: rgb(252, 255, 240);">Download</p>
-                    <p class="fs-30 mb-2" style="color: rgb(252, 255, 240);"></p>
-                      <small style="color: rgb(252, 255, 240);"></small>
-                        </a>
-  
-
+                      <a href="example.pdf" download="example.pdf">
+                        <p class="mb-4" style="color: rgb(252, 255, 240);">Download</p>
+                        <p class="fs-30 mb-2" style="color: rgb(252, 255, 240);"></p>
+                        <small style="color: rgb(252, 255, 240);"></small>
+                      </a>
                     </div>
                   </a>
                 </div>
               </div>
-              
+
             </div>
           </div>
           <!-- Maintanence Table -->
@@ -398,7 +397,7 @@ include("../session/session_check.php");
               <div class="card">
                 <div class="card-body">
                   <p class="card-title mb-0">Maintanence</p>
-                  <div class="table-responsive" >
+                  <div class="table-responsive">
                     <table class="table table-striped table-borderless">
                       <thead>
                         <tr>

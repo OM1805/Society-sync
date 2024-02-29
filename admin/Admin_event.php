@@ -1,3 +1,8 @@
+<?php
+include("../database/connection.php");
+include("../session/session_start.php");
+include("../session/session_check.php");
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -335,8 +340,19 @@
             </div>
 
           </div>
-
-
+          <?php
+          // Fetch data from database
+          $sql = "SELECT events.id, user.name, flats.flat_number, flats.block_number, events.description, events.start_date, events.end_date, events.category 
+        FROM events 
+        INNER JOIN allotments ON events.flat_id = allotments.flat_id
+        INNER JOIN user ON allotments.user_id = user.id
+        INNER JOIN flats ON allotments.flat_id = flats.id";
+          $result = mysqli_query($conn, $sql);
+          $data = array();
+          while ($row = mysqli_fetch_assoc($result)) {
+            $data[] = $row;
+          }
+          ?>
           <div class="row">
             <div class="col-md-12 grid-margin stretch-card">
               <div class="card">
@@ -352,16 +368,32 @@
                           <th>Description</th>
                           <th>Start Date</th>
                           <th>End Date</th>
-                          <th>status</th>
+                          <th>Category</th>
 
                         </tr>
 
                       </thead>
                       <tbody>
-
+                        <?php foreach ($data as $row) : ?>
+                          <tr>
+                            <td><?php echo $row["id"]; ?></td>
+                            <td><a href="event_details.php?id=<?php echo $row["id"]; ?>"><?php echo $row["name"]; ?></a></td>
+                            <td class="font-weight-bold"><?php echo $row["flat_number"] . "_" . $row["block_number"]; ?></td>
+                            <td><?php echo $row["description"]; ?></td>
+                            <td><?php echo $row["start_date"]; ?></td>
+                            <td><?php echo $row["end_date"]; ?></td>
+                            <td class='font-weight-medium'>
+                              <div class='badge badge-warning'>
+                                <a href="" style="color:black"> <?php echo $row["category"]; ?></a>
+                              </div>
+                            </td>
+                          </tr>
+                        <?php endforeach; ?>
+                      </tbody>
+                      <!-- <tbody>
                         <tr>
                           <td>1</td>
-                          <td>Patel om</td>
+                          <td><a href="event_details.php">Patel om</td>
                           <td class="font-weight-bold">c_404</td>
                           <td>birthday</td>
                           <td>1-2-24</td>
@@ -372,20 +404,11 @@
                             </div>
                           </td>
                         </tr>
-                        <tr>
-                          <td>2</td>
-                          <td><a href="event_details.php">patel om</a></td>
-                          <td class="font-weight-bold">c_403</td>
-                          <td>family function</td>
-                          <td>9-3-24</td>
-                          <td>2-10pm</td>
-                        </tr>
-                      </tbody>
+                      </tbody> -->
                     </table>
                   </div>
                 </div>
               </div>
-
             </div>
 
 
