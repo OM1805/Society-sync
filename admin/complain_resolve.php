@@ -1,3 +1,10 @@
+<?php
+include("../database/connection.php");
+include("../session/session_start.php");
+include("../session/session_check.php");
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -20,7 +27,10 @@
   <link rel="stylesheet" href="css/vertical-layout-light/style.css">
   <!-- endinject -->
   <link rel="shortcut icon" href="images/favicon.png" />
+  <!-- jquery link -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 </head>
+
 <body>
   <div class="container-scroller">
     <!-- partial:partials/_navbar.html -->
@@ -96,7 +106,7 @@
           </li>
           <li class="nav-item nav-profile dropdown">
             <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
-              <img src="images/faces/face28.jpg" alt="profile"/>
+              <img src="images/faces/face28.jpg" alt="profile" />
             </a>
             <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="profileDropdown">
               <a class="dropdown-item">
@@ -128,8 +138,12 @@
         <div id="theme-settings" class="settings-panel">
           <i class="settings-close ti-close"></i>
           <p class="settings-heading">SIDEBAR SKINS</p>
-          <div class="sidebar-bg-options selected" id="sidebar-light-theme"><div class="img-ss rounded-circle bg-light border mr-3"></div>Light</div>
-          <div class="sidebar-bg-options" id="sidebar-dark-theme"><div class="img-ss rounded-circle bg-dark border mr-3"></div>Dark</div>
+          <div class="sidebar-bg-options selected" id="sidebar-light-theme">
+            <div class="img-ss rounded-circle bg-light border mr-3"></div>Light
+          </div>
+          <div class="sidebar-bg-options" id="sidebar-dark-theme">
+            <div class="img-ss rounded-circle bg-dark border mr-3"></div>Dark
+          </div>
           <p class="settings-heading mt-2">HEADER SKINS</p>
           <div class="color-tiles mx-0 px-4">
             <div class="tiles success"></div>
@@ -228,7 +242,7 @@
               <p class="text-gray mb-0 ">Call Sarah Graves</p>
             </div>
           </div>
-      
+
         </div>
       </div>
       <!-- partial -->
@@ -294,94 +308,114 @@
               <div class="row">
                 <div class="col-12 col-xl-8 mb-4 mb-xl-0">
                   <h3 class="font-weight-bold"> User Name Name-</h3>
-                  <h6 class="font-weight-normal mb-0">Login ID-  </h6>
+                  <h6 class="font-weight-normal mb-0">Login ID- </h6>
                 </div>
                 <div class="col-12 col-xl-4">
-                 <div class="justify-content-end d-flex">
-                  
-                 </div>
+                  <div class="justify-content-end d-flex">
+
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-            
 
-            
 
-          
-              
+
+          <?php
+          $id = $_GET['id'];
+
+          $sql = "SELECT user.name, complaints.description, complaints.status, CONCAT(flats.block_number, '-', flats.flat_number) AS flat_number
+                  FROM complaints 
+                  INNER JOIN user ON complaints.user_id = user.id 
+                  INNER JOIN flats ON complaints.flat_id = flats.id 
+                  WHERE complaints.id = $id";
+          $result = mysqli_query($conn, $sql);
+          $row = mysqli_fetch_assoc($result);
+          ?>
+
+
           <div class="row">
             <div class="col-md-12 grid-margin stretch-card">
-                
-            
-    			<div class="card">
-    			<div class="card-header">
-    				<h5 class="card-title mb-3">View Complaint</h5>
-    			</div>
-    			<div class="card-body">
-    				<div class="row mb-3">
-    					<div class="col-md-4"><b>User Name</b></div>
-    					<div class="col-md-8">Peter Parker</div>
-    				</div>
-    				<div class="row mb-3">
-    					<div class="col-md-4"><b>Flat Number</b></div>
-    					<div class="col-md-8">A - 101</div>
-    				</div>
-    				<div class="row mb-3">
-    					<div class="col-md-4"><b>Complaints Details</b></div>
-    					<div class="col-md-8">Testing sms_complaints with edit process</div>
-    				</div>
-    								<div class="row mb-3">
-    					<div class="col-md-4"><b>Status</b></div>
-    					<div class="col-md-6">
-              <select name="status" id="cars">
-                  <option value="Resolved" class="btn btn-success btn-rounded btn-fw">Resolved</option>
-                  <option value="Pending" class="btn btn-warning btn-rounded btn-fw">Pending</option>
-                  <option value="In-progress" class="btn btn-info btn-rounded btn-fw">In-progress</option>
-                  
-              </select>
-                
+
+
+              <div class="card">
+                <div class="card-header">
+                  <h5 class="card-title mb-3">View Complaint</h5>
+                </div>
+                <div class="card-body">
+                  <div class="row mb-3">
+                    <div class="col-md-4"><b>User Name</b></div>
+                    <div class="col-md-8"><?= $row['name'] ?></div>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col-md-4"><b>Flat Number</b></div>
+                    <div class="col-md-8"><?= $row['flat_number'] ?></div>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col-md-4"><b>Complaints Details</b></div>
+                    <div class="col-md-8"><?= $row['description'] ?></div>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col-md-4"><b>Status</b></div>
+                    <div class="col-md-6">
+                      <form id="statusForm" method="post" action="complain_update.php">
+                        <form id="statusForm" method="post" action="complain_update.php">
+                          <select name="status" id="status">
+                            <option value="resolved" class="btn btn-success btn-rounded btn-fw" <?= $row['status'] == 'resolved' ? 'selected' : '' ?>>Resolved</option>
+                            <option value="pending" class="btn btn-warning btn-rounded btn-fw" <?= $row['status'] == 'pending' ? 'selected' : '' ?>>Pending</option>
+                            <option value="in_progress" class="btn btn-info btn-rounded btn-fw" <?= $row['status'] == 'in_progress' ? 'selected' : '' ?>>In-progress</option>
+                          </select>
+                        <input type="hidden" name="id" value="<?= $id ?>">
+                      </form>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
               </div>
-    				</div>
-    							
-                  <button type="button" class="btn btn-primary btn-rounded btn-fw">Submit</button>
-    			</div>
-          
-    		</div>
-    	</div>
-           
+            </div>
+
           </div>
-          
-         
-        <!-- partial -->
+
+
+          <!-- partial -->
+        </div>
+        <!-- main-panel ends -->
       </div>
-      <!-- main-panel ends -->
-    </div>   
-    <!-- page-body-wrapper ends -->
-  </div>
-  <!-- container-scroller -->
+      <!-- page-body-wrapper ends -->
+    </div>
+    <!-- container-scroller -->
 
-  <!-- plugins:js -->
-  <script src="vendors/js/vendor.bundle.base.js"></script>
-  <!-- endinject -->
-  <!-- Plugin js for this page -->
-  <script src="vendors/chart.js/Chart.min.js"></script>
-  <script src="vendors/datatables.net/jquery.dataTables.js"></script>
-  <script src="vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
-  <script src="js/dataTables.select.min.js"></script>
+    <script>
+      $(document).ready(function() {
+        $('#status').change(function() {
+          $('#statusForm').submit();
+        });
+      });
+    </script>
+    <!-- plugins:js -->
+    <script src="vendors/js/vendor.bundle.base.js"></script>
+    <!-- endinject -->
+    <!-- Plugin js for this page -->
+    <script src="vendors/chart.js/Chart.min.js"></script>
+    <script src="vendors/datatables.net/jquery.dataTables.js"></script>
+    <script src="vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+    <script src="js/dataTables.select.min.js"></script>
 
-  <!-- End plugin js for this page -->
-  <!-- inject:js -->
-  <script src="js/off-canvas.js"></script>
-  <script src="js/hoverable-collapse.js"></script>
-  <script src="js/template.js"></script>
-  <script src="js/settings.js"></script>
-  <script src="js/todolist.js"></script>
-  <!-- endinject -->
-  <!-- Custom js for this page-->
-  <script src="js/dashboard.js"></script>
-  <script src="js/Chart.roundedBarCharts.js"></script>
-  <!-- End custom js for this page-->
+    <!-- End plugin js for this page -->
+    <!-- inject:js -->
+    <script src="js/off-canvas.js"></script>
+    <script src="js/hoverable-collapse.js"></script>
+    <script src="js/template.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/todolist.js"></script>
+    <!-- endinject -->
+    <!-- Custom js for this page-->
+    <script src="js/dashboard.js"></script>
+    <script src="js/Chart.roundedBarCharts.js"></script>
+    <!-- End custom js for this page-->
 </body>
 
 </html>

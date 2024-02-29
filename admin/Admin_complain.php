@@ -340,12 +340,12 @@ include("../session/session_check.php");
               <div class="card">
                 <div class="card-body">
                   <p class="card-title mb-0">Complaints</p>
-                 
+
                   <p class="card-description pt-3">
-                  <button type="button" class="btn btn-danger">Delete</button>
+                    <button type="button" id="deleteButton" class="btn btn-danger">Delete</button>
                   </p>
-                  
-                  <div class="table-responsive pt-3" > 
+
+                  <div class="table-responsive pt-3">
                     <table class="table table-striped table-borderless">
                       <thead>
                         <tr>
@@ -394,7 +394,24 @@ include("../session/session_check.php");
         <!-- page-body-wrapper ends -->
       </div>
       <!-- container-scroller -->
-
+      <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+      <script>
+        $(document).ready(function() {
+          $('#deleteButton').click(function() {
+            $.ajax({
+              url: 'delete_old_complaints.php',
+              type: 'POST',
+              success: function(data) {
+                alert(data);
+                location.reload();
+              },
+              error: function() {
+                alert('Error deleting old complaints');
+              }
+            });
+          });
+        });
+      </script>
       <!-- plugins:js -->
       <script src="vendors/js/vendor.bundle.base.js"></script>
       <!-- endinject -->

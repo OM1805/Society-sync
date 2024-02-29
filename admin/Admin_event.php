@@ -21,6 +21,7 @@
   <!-- endinject -->
   <link rel="shortcut icon" href="images/favicon.png" />
 </head>
+
 <body>
   <div class="container-scroller">
     <!-- partial:partials/_navbar.html -->
@@ -96,7 +97,7 @@
           </li>
           <li class="nav-item nav-profile dropdown">
             <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
-              <img src="images/faces/face28.jpg" alt="profile"/>
+              <img src="images/faces/face28.jpg" alt="profile" />
             </a>
             <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="profileDropdown">
               <a class="dropdown-item">
@@ -128,8 +129,12 @@
         <div id="theme-settings" class="settings-panel">
           <i class="settings-close ti-close"></i>
           <p class="settings-heading">SIDEBAR SKINS</p>
-          <div class="sidebar-bg-options selected" id="sidebar-light-theme"><div class="img-ss rounded-circle bg-light border mr-3"></div>Light</div>
-          <div class="sidebar-bg-options" id="sidebar-dark-theme"><div class="img-ss rounded-circle bg-dark border mr-3"></div>Dark</div>
+          <div class="sidebar-bg-options selected" id="sidebar-light-theme">
+            <div class="img-ss rounded-circle bg-light border mr-3"></div>Light
+          </div>
+          <div class="sidebar-bg-options" id="sidebar-dark-theme">
+            <div class="img-ss rounded-circle bg-dark border mr-3"></div>Dark
+          </div>
           <p class="settings-heading mt-2">HEADER SKINS</p>
           <div class="color-tiles mx-0 px-4">
             <div class="tiles success"></div>
@@ -241,8 +246,9 @@
             <a class="nav-link" href="index.php">
               <i class="icon-grid menu-icon"></i>
               <span class="menu-title">Dashboard</span>
-            </a> </li>
-          
+            </a>
+          </li>
+
           <li class="nav-item">
             <a class="nav-link" href="User.php">
               <i class="icon-grid menu-icon"></i>
@@ -295,17 +301,17 @@
               <div class="row">
                 <div class="col-12 col-xl-8 mb-4 mb-xl-0">
                   <h3 class="font-weight-bold"> Chairman Name-</h3>
-                  <h6 class="font-weight-normal mb-0">Login ID-  </h6>
-                  
+                  <h6 class="font-weight-normal mb-0">Login ID- </h6>
+
                 </div>
-                
+
                 <div class="col-12 col-xl-4">
-                 <div class="justify-content-end d-flex">
-                  
-                 </div>
+                  <div class="justify-content-end d-flex">
+
+                  </div>
                 </div>
               </div>
-              
+
             </div>
           </div>
           <div class="col-md-6 grid-margin transparent">
@@ -313,104 +319,93 @@
               <div class="col-md-6 mb-4 stretch-card transparent">
                 <h2>Event</h2>
               </div>
-                
+
             </div>
-          
+
           </div>
-          
-         
+
+
           <div class="row">
             <div class="col-md-12 grid-margin stretch-card">
-                <div class="card">
-                  <div class="card-body">
-                    <p class="card-title mb-0">User</p>
-                    <div class="table-responsive" >
-                      <table class="table table-striped table-borderless">
-                        <thead>
-                          <tr>
-                            <th>#</th>
-                            <th>Book-by</th>
-                            <th>Flat_No</th> 
-                            <th>Description</th>
-                            <th>Contact</th>
-                            <th>date</th>
-                            <th>time</th>
-                            <th>status</th>
-                    
-                          </tr>  
-                          
-                        </thead>
-                        <tbody>
-                          
-                          <tr>
-                            <td>1</td>
-                            <td>Patel om</td>
-                            <td class="font-weight-bold">c_404</td>
-                            <td>birthday</td>
-                            <td> 88667645 </td>
-                            <td>1-2-24</td>
-                            <td>2-3pm</td>
-                            <td class='font-weight-medium'>
-                             <div class='badge badge-warning'>
-                                <a href="" style="color:black"> Disapproved</a>
-                                 </div>
-                            </td>
-                            
-                           
-                          </tr>
-  
-                          <tr>
-                            <td>2</td>
-                            <td><a href="event_details.php">patel om</a></td>
-                            <td class="font-weight-bold">c_403</td>
-                            <td>family function</td>
-                            <td> 88667645 </td>
-                            <td>9-3-24</td>
-                            <td>2-10pm</td>
-</tr> 
-                          
-                            
-                          
-                        
-                        </tbody>
-                      </table>
-                    </div>
+              <div class="card">
+                <div class="card-body">
+                  <p class="card-title mb-0">User</p>
+                  <div class="table-responsive">
+                    <table class="table table-striped table-borderless">
+                      <thead>
+                        <tr>
+                          <th>Id</th>
+                          <th>User</th>
+                          <th>Flat_Block</th>
+                          <th>Description</th>
+                          <th>Start Date</th>
+                          <th>End Date</th>
+                          <th>status</th>
+
+                        </tr>
+
+                      </thead>
+                      <tbody>
+
+                        <tr>
+                          <td>1</td>
+                          <td>Patel om</td>
+                          <td class="font-weight-bold">c_404</td>
+                          <td>birthday</td>
+                          <td>1-2-24</td>
+                          <td>2-3pm</td>
+                          <td class='font-weight-medium'>
+                            <div class='badge badge-warning'>
+                              <a href="" style="color:black"> Disapproved</a>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>2</td>
+                          <td><a href="event_details.php">patel om</a></td>
+                          <td class="font-weight-bold">c_403</td>
+                          <td>family function</td>
+                          <td>9-3-24</td>
+                          <td>2-10pm</td>
+                        </tr>
+                      </tbody>
+                    </table>
                   </div>
                 </div>
-           
+              </div>
+
+            </div>
+
+
+            <!-- partial -->
           </div>
-          
-         
-        <!-- partial -->
+          <!-- main-panel ends -->
+        </div>
+        <!-- page-body-wrapper ends -->
       </div>
-      <!-- main-panel ends -->
-    </div>   
-    <!-- page-body-wrapper ends -->
-  </div>
-  <!-- container-scroller -->
+      <!-- container-scroller -->
 
-  <!-- plugins:js -->
-  <script src="vendors/js/vendor.bundle.base.js"></script>
-  <!-- endinject -->
-  <!-- Plugin js for this page -->
-  <script src="vendors/chart.js/Chart.min.js"></script>
-  <script src="vendors/datatables.net/jquery.dataTables.js"></script>
-  <script src="vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
-  <script src="js/dataTables.select.min.js"></script>
+      <!-- plugins:js -->
+      <script src="vendors/js/vendor.bundle.base.js"></script>
+      <!-- endinject -->
+      <!-- Plugin js for this page -->
+      <script src="vendors/chart.js/Chart.min.js"></script>
+      <script src="vendors/datatables.net/jquery.dataTables.js"></script>
+      <script src="vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+      <script src="js/dataTables.select.min.js"></script>
 
-  <!-- End plugin js for this page -->
-  <!-- inject:js -->
-  <script src="js/off-canvas.js"></script>
-  <script src="js/hoverable-collapse.js"></script>
-  <script src="js/template.js"></script>
-  <script src="js/settings.js"></script>
-  <script src="js/todolist.js"></script>
-  <!-- endinject -->
-  <!-- Custom js for this page-->
-  <script src="js/dashboard.js"></script>
-  <script src="js/Chart.roundedBarCharts.js"></script>
-  <!-- End custom js for this page-->
+      <!-- End plugin js for this page -->
+      <!-- inject:js -->
+      <script src="js/off-canvas.js"></script>
+      <script src="js/hoverable-collapse.js"></script>
+      <script src="js/template.js"></script>
+      <script src="js/settings.js"></script>
+      <script src="js/todolist.js"></script>
+      <!-- endinject -->
+      <!-- Custom js for this page-->
+      <script src="js/dashboard.js"></script>
+      <script src="js/Chart.roundedBarCharts.js"></script>
+      <!-- End custom js for this page-->
 </body>
 
 </html>
-
