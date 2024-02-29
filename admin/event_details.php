@@ -313,7 +313,7 @@ include("../session/session_check.php");
                   <div class="row mb-3">
                     <div class="col-md-4"><b>Download payment receipt</b></div>
                     <div class="col-md-8">
-                      <a href="<?php echo $event["attachment"]; ?>" download> download from here</a>
+                    <a href="event_attachment.php?id=<?php echo $event['id']; ?>">download from here</a>
                     </div>
                   </div>
                 </div>
