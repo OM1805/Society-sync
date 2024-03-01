@@ -310,7 +310,7 @@ include("../session/session_check.php");
             </div>
             <!-- Total Fund -->
             <?php
-            $sql = "SELECT SUM(amount) AS total_fund FROM bills";
+            $sql = "SELECT SUM(amount) AS total_fund FROM bills WHERE STATUS='paid' AND category='maintenance'";
             $result = mysqli_query($conn, $sql);
             $row = mysqli_fetch_assoc($result);
             $total_amount = $row['total_fund'];
