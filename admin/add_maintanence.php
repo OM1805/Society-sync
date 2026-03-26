@@ -3,35 +3,27 @@ include("../database/connection.php");
 include("../session/session_start.php");
 include("../session/session_check.php");
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $bill_title = $_POST['bill_title'];
+    $flat_id = $_POST['flat_id'];
     $amount = $_POST['amount'];
     $due_date = $_POST['due_date'];
-    $all_members = isset($_POST['all_members']) ? 1 : 0;
 
-    if ($all_members) {
-        // Get all flat ids
-        $sql = "SELECT id FROM flats";
-        $result = $conn->query($sql);
-        if ($result->num_rows > 0) {
-            while($row = $result->fetch_assoc()) {
-                $flat_id = $row['id'];
-                // Insert bill for each flat
-                $sql_insert = "INSERT INTO bills (flat_id, bill_title, amount, month, paid_date, status, category) VALUES ('$flat_id', '$bill_title', '$amount', MONTHNAME(CURDATE()), '$due_date', 'unpaid', 'Maintenance')";
-                if ($conn->query($sql_insert) !== TRUE) {
-                    echo "Error: " . $sql_insert . "<br>" . $conn->error;
-                }
-            }
-        }
+    // Get user name
+    $sql_name = "SELECT u.name FROM user u JOIN allotments a ON u.id = a.user_id WHERE a.flat_id = '$flat_id'";
+    $result_name = $conn->query($sql_name);
+    if ($result_name->num_rows > 0) {
+        $row_name = $result_name->fetch_assoc();
+        $bill_title = $row_name['name'];
     } else {
-        $flat_id = $_POST['flat_id'];
-        // Insert bill for specific flat
-        $sql_insert = "INSERT INTO bills (flat_id, bill_title, amount, month, paid_date, status, category) VALUES ('$flat_id', '$bill_title', '$amount', MONTHNAME(CURDATE()), '$due_date', 'unpaid', 'Maintenance')";
-        if ($conn->query($sql_insert) !== TRUE) {
-            echo "Error: " . $sql_insert . "<br>" . $conn->error;
-        }
+        $bill_title = 'Unknown';
     }
 
-    // Redirect to maintenance.php
+    // Insert bill for specific flat
+    $sql_insert = "INSERT INTO bills (flat_id, bill_title, amount, month, due_date, status, category) VALUES ('$flat_id', '$bill_title', '$amount', MONTHNAME(CURDATE()), '$due_date', 'unpaid', 'Maintenance')";
+    if ($conn->query($sql_insert) !== TRUE) {
+        echo "Error: " . $sql_insert . "<br>" . $conn->error;
+    }
+
+    // Redirect to Admin_Maintanence.php
     header("Location: Admin_Maintanence.php");
     exit;
 }
@@ -312,31 +304,39 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           <div class="col-12 grid-margin stretch-card">
             <div class="card">
               <div class="card-body">
-                <h4 class="card-title">Bill Details</h4>
+                <h4 class="card-title">Maintenance Details</h4>
                 <p class="card-description">
-                  Write information about Bill
+                  Write information about Maintenance bills and add new bills.
                 </p>
                 <form class="forms-sample" method="post">
                   <div class="form-group">
-                    <label for="bill_title">Bill Title</label>
-                    <input type="text" class="form-control" id="bill_title" name="bill_title" placeholder="Name">
+                    <label for="flat_id">Select User and Flat</label>
+                    <select class="form-control" id="flat_id" name="flat_id" required>
+                      <option value="">Choose a user</option>
+                      <?php
+                      $sql = "SELECT u.id AS user_id, u.name, CONCAT(f.block_number, '-', f.flat_number) AS flat_block, f.id AS flat_id
+                              FROM user u
+                              JOIN allotments a ON u.id = a.user_id
+                              JOIN flats f ON a.flat_id = f.id";
+                      $result = $conn->query($sql);
+                      if ($result->num_rows > 0) {
+                        while($row = $result->fetch_assoc()) {
+                          echo "<option value='" . $row['flat_id'] . "' data-user-name='" . $row['name'] . "'>" . $row['name'] . " - " . $row['flat_block'] . "</option>";
+                        }
+                      }
+                      ?>
+                    </select>
                   </div>
                   <div class="form-group">
                     <label for="amount">Amount</label>
-                    <input type="text" class="form-control" id="amount" name="amount" placeholder="Add Amount">
+                    <input type="text" class="form-control" id="amount" name="amount" placeholder="Add Amount" required>
                   </div>
                   <div class="form-group">
-                    <label for="due_date">Due Date</label>
-                    <input type="date" class="form-control" id="due_date" name="due_date">
-                  </div>
-                  <div class="form-check form-check-flat form-check-primary">
-                    <label class="form-check-label">
-                      <input type="checkbox" class="form-check-input" name="all_members">
-                      All Members
-                    </label>
+                    <label for="due_date"> Date</label>
+                    <input type="date" class="form-control" id="due_date" name="due_date" value="<?php echo date('Y') . '-12-05'; ?>" required>
                   </div>
                   <button type="submit" class="btn btn-primary mr-2">Submit</button>
-                  <button type="button" class="btn btn-light" onclick="event.preventDefault(); window.location.href='maintenance.php';">Cancel</button>
+                  <button type="button" class="btn btn-light" onclick="event.preventDefault(); window.location.href='Admin_Maintanence.php';">Cancel</button>
                 </form>
               </div>
             </div>
@@ -372,6 +372,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <script src="js/dashboard.js"></script>
     <script src="js/Chart.roundedBarCharts.js"></script>
     <!-- End custom js for this page-->
+
 </body>
 
 </html>

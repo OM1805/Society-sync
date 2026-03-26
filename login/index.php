@@ -33,15 +33,15 @@ unset($_SESSION['register_error']);
                         <span>Don't have an account? <a href="#" onclick="register()">Sign Up</a></span>
                         <header>Login</header>
                     </div>
-                    <div class="input-box">
-                        <input type="email" class="input-field" placeholder="Username or Email" name="e-mail" required>
+                    <div class="input-box" style=" padding: 1.2px;">
+                        <input  type="email" class="input-field" placeholder="Username or Email" name="e-mail" required>
                         <i class="bx bx-user"></i>
                     </div>
                     <div class="input-box">
                         <input type="password" class="input-field" placeholder="Password" name="password" required>
                         <i class="bx bx-lock-alt"></i>
                     </div>
-                    <div class="input-box">
+                    <div class="input-box" style=" padding: 1.2px;">
                         <input type="submit" class="submit" value="Sign In" onclick="authenticate()" onkeypress="authenticate">
                     </div>
                     <div class="two-col">
@@ -50,7 +50,7 @@ unset($_SESSION['register_error']);
                             <label for="login-check"> Remember Me</label>
                         </div>
                         <div class="two">
-                            <label><a href="#">Forgot password?</a></label>
+                            <label><a href="forgot_password.php">Forgot password?</a></label>
                         </div>
                     </div>
                 </div>
@@ -143,11 +143,11 @@ unset($_SESSION['register_error']);
 
         //     const email = document.getElementsByName("Email")[0].value;
         //     const password = document.getElementsByName("password")[0].value;
-        //     // if (users[email] && users[email] === password) {
-        //     //     alert("Login SuccessFull");
-        //     // } else {
-        //     //     alert("Wrong Credentials");
-        //     // }
+        //     if (users[email] && users[email] === password) {
+        //         alert("Login SuccessFull");
+        //     } else {
+        //         alert("Wrong Credentials");
+        //     }
         //     console.log(email);
         //     console.log(password);
         // }

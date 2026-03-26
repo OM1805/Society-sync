@@ -3,11 +3,11 @@ include("../database/connection.php");
 include("../session/session_start.php");
 include("../session/session_check.php");
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Get data from form
-    $name = $_POST['name'];
-    $email = $_POST['email'];
-    $password = $_POST['password'];
-    $flat_id = $_POST['flat_no'];
+    // Get data from form safely
+    $name = $_POST['name'] ?? '';
+    $email = $_POST['email'] ?? '';
+    $password = $_POST['password'] ?? '';
+    $flat_id = $_POST['flat_no'] ?? '';
     $role = 'user';
     $move_in_date = date('Y-m-d'); // Set move_in_date as today's date
     $move_out_date = '0000-00-00'; // Set move_out_date as '0000-00-00'

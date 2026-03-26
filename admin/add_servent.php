@@ -397,7 +397,7 @@ include("../session/session_check.php");
                   <p class="card-description">
                     Write the information of your servent.
                   </p>
-                  <form class="forms-sample" method="post" action="action_add_user.php">
+                  <form class="forms-sample" method="post" action="action_add_servent.php">
                     <div class="form-group row">
                       <label for="exampleInputUsername2" class="col-sm-3 col-form-label">Name</label>
                       <div class="col-sm-9">

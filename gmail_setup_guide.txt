@@ -1,0 +1,25 @@
+# How to Configure XAMPP to send Emails via Gmail
+
+To make the "Forgot Password" feature send real emails to Gmail, follow these steps:
+
+1. Open C:\xampp\sendmail\sendmail.ini and update these lines:
+   -----------------------------------------------------------
+   smtp_server=smtp.gmail.com
+   smtp_port=587
+   smtp_ssl=auto
+   auth_username=your-gmail@gmail.com
+   auth_password=your-google-app-password
+   -----------------------------------------------------------
+   (Note: Use a "Google App Password", not your regular Gmail password)
+
+2. Open C:\xampp\php\php.ini and search for [mail function]:
+   -----------------------------------------------------------
+   SMTP=smtp.gmail.com
+   smtp_port=587
+   sendmail_from=your-gmail@gmail.com
+   sendmail_path = "\"C:\xampp\sendmail\sendmail.exe\" -t"
+   -----------------------------------------------------------
+
+3. Restart Apache from the XAMPP Control Panel.
+
+The code in validation.php is already set up to use mail() and will work once these settings are applied.

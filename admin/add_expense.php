@@ -5,13 +5,12 @@ include("../session/session_check.php");
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $date = mysqli_real_escape_string($conn, $_POST['meetingDate']);
-    $category = mysqli_real_escape_string($conn, $_POST['category']);
     $description = mysqli_real_escape_string($conn, $_POST['description']);
     $amount = mysqli_real_escape_string($conn, $_POST['amount']);
     $payment = mysqli_real_escape_string($conn, $_POST['payment']);
     $payee = mysqli_real_escape_string($conn, $_POST['payee']);
 
-    $sql_insert = "INSERT INTO expenses (`date`, category, description, amount, payment_method, payee) VALUES ('$date', '$category', '$description', '$amount', '$payment', '$payee')";
+    $sql_insert = "INSERT INTO expenses (`date`, description, amount, payment_method, payee) VALUES ('$date', '$description', '$amount', '$payment', '$payee')";
     if ($conn->query($sql_insert) !== TRUE) {
         echo "Error: " . $sql_insert . "<br>" . $conn->error;
     }
@@ -362,12 +361,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                       </div>
                     </div>
                     <div class="form-group row">
-                      <label for="category" class="col-sm-3 col-form-label">Category</label>
-                      <div class="col-sm-9">
-                        <input type="text" class="form-control" id="category" name="category" placeholder="Category">
-                      </div>
-                    </div>
-                    <div class="form-group row">
                       <label for="description" class="col-sm-3 col-form-label">Description</label>
                       <div class="col-sm-9">
                         <textarea class="form-control" id="description" name="description" rows="4"></textarea>
@@ -399,9 +392,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                       </div>
                     </div>
                     <div class="form-group row">
-                      <label for="payee" class="col-sm-3 col-form-label">Payee</label>
+                      <label for="payee" class="col-sm-3 col-form-label">Payee Details</label>
                       <div class="col-sm-9">
-                        <input type="text" class="form-control" id="payee" name="payee" placeholder="Payee">
+                        <input type="text" class="form-control" id="payee" name="payee" placeholder="Payee Details">
                       </div>
                     </div>
 

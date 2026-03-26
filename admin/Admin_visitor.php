@@ -12,13 +12,11 @@ include("../session/session_check.php");
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>Society Sync</title>
   <!-- plugins:css -->
-  <link rel="stylesheet" href="vendors/feather/feather.css">
-  <link rel="stylesheet" href="vendors/ti-icons/css/themify-icons.css">
-  <link rel="stylesheet" href="vendors/css/vendor.bundle.base.css">
-  <!-- endinject -->
-  <!-- Plugin css for this page -->
-  <link rel="stylesheet" href="vendors/datatables.net-bs4/dataTables.bootstrap4.css">
-  <link rel="stylesheet" href="vendors/ti-icons/css/themify-icons.css">
+  <link rel="stylesheet" href="../vendors/feather/feather.css">
+  <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
+  <link rel="stylesheet" href="../vendors/css/vendor.bundle.base.css">
+  <link rel="stylesheet" href="../vendors/datatables.net-bs4/dataTables.bootstrap4.css">
+  <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
   <link rel="stylesheet" type="text/css" href="js/select.dataTables.min.css">
   <!-- End plugin css for this page -->
   <!-- inject:css -->
@@ -314,65 +312,88 @@ include("../session/session_check.php");
             <div class="col-md-12 grid-margin">
               <div class="row">
                 <div class="col-12 col-xl-8 mb-4 mb-xl-0">
-                  <h3 class="font-weight-bold"> Chairman Name-</h3>
-                  <h6 class="font-weight-normal mb-0">Login ID- </h6>
-
+                  <?php
+                  $sql = "SELECT * FROM user WHERE email = '$_SESSION[username]'";
+                  $result = mysqli_query($conn, $sql);
+                  $row = mysqli_fetch_assoc($result);
+                  ?>
+                  <h3 class="font-weight-bold">Welcome <?php echo $row['name']; ?></h3>
+                  <h6 class="font-weight-normal mb-0">You have connect with <span style="color: saddlebrown;">Society Sync</span></h6>
                 </div>
 
                 <div class="col-12 col-xl-4">
                   <div class="justify-content-end d-flex">
-
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addVisitorModal">
+                      Add Visitor
+                    </button>
                   </div>
                 </div>
               </div>
 
             </div>
           </div>
-          <div class="col-md-6 grid-margin transparent">
-            <div class="row">
-              <div class="col-md-6 mb-4 stretch-card transparent">
-                <h2>Visitor</h2>
-              </div>
-
+          <div class="row">
+            <div class="col-md-12 mb-4">
+              <h2>Visitor Management</h2>
             </div>
-
           </div>
 
           <?php
-          $sql = "SELECT v.*, CONCAT(f.flat_number, ' - ', f.block_number) AS flat_block FROM visitors AS v JOIN flats AS f ON v.flat_id = f.id";
-          $result = mysqli_query($conn, $sql);
+          $sql_visitors = "SELECT v.*, f.flat_number, f.block_number, u.name AS added_by 
+                           FROM visitors AS v 
+                           LEFT JOIN flats AS f ON v.flat_id = f.id 
+                           LEFT JOIN user AS u ON v.user_id = u.id
+                           ORDER BY v.created_at DESC";
+          $result_visitors = mysqli_query($conn, $sql_visitors);
           ?>
           <div class="row">
             <div class="col-md-12 grid-margin stretch-card">
               <div class="card">
                 <div class="card-body">
-                  <p class="card-title mb-0">Visitor</p>
+                  <p class="card-title mb-0">Visitor List</p>
                   <div class="table-responsive">
                     <table class="table table-borderless">
                       <thead>
                         <tr>
                           <th class="pl-0  pb-2 border-bottom">Name</th>
-                          <th class="pl-0  pb-2 border-bottom">Flat Number</th>
+                          <th class="pl-0  pb-2 border-bottom">Added By</th>
+                          <th class="pl-0  pb-2 border-bottom">Flat / Account</th>
                           <th class="border-bottom pb-2">Date</th>
                           <th class="border-bottom pb-2">Time</th>
-                          <th class="border-bottom pb-2">Phone Number</th>
+                          <th class="border-bottom pb-2">Status</th>
+                          <th class="border-bottom pb-2">Action</th>
                         </tr>
                       </thead>
                       <tbody>
                         <?php
-                        if (mysqli_num_rows($result) > 0) {
-                          // output data of each row
-                          while ($row = mysqli_fetch_assoc($result)) {
-                            echo "<tr>";
-                            echo "<td class='pl-0'>" . $row["name"] . "</td>";
-                            echo "<td>" . $row["flat_block"] . "</td>";
-                            echo "<td><p class='mb-0'><span class='font-weight-bold mr-2'>" . date('d/m/y', strtotime($row["in_datetime"])) . "</td>";
-                            echo "<td class='text-muted'>" . date('h:i a', strtotime($row["in_datetime"])) . "</td>";
-                            echo "<td class='text-muted'>" . $row["phone"] . "</td>";
-                            echo "</tr>";
+                        if (mysqli_num_rows($result_visitors) > 0) {
+                          while ($visitor = mysqli_fetch_assoc($result_visitors)) {
+                            $status_class = ($visitor['status'] == 'approved') ? 'badge-success' : 'badge-danger';
+                            $flat_info = ($visitor['flat_number']) ? $visitor['flat_number'] . " - " . $visitor['block_number'] : "Personal";
+                        ?>
+                            <tr>
+                              <td class='pl-0'><?php echo htmlspecialchars($visitor["name"]); ?></td>
+                              <td><?php echo htmlspecialchars($visitor["added_by"] ?: "Unknown"); ?></td>
+                              <td><?php echo htmlspecialchars($flat_info); ?></td>
+                              <td>
+                                <p class='mb-0'><span class='font-weight-bold mr-2'><?php echo date('d/m/y', strtotime($visitor["in_datetime"])); ?></span></p>
+                              </td>
+                              <td class='text-muted'><?php echo date('h:i a', strtotime($visitor["in_datetime"])); ?></td>
+                              <td>
+                                <div class="badge <?php echo $status_class; ?>"><?php echo ucfirst($visitor['status']); ?></div>
+                              </td>
+                              <td>
+                                <?php if ($visitor['status'] == 'approved'): ?>
+                                  <a href="action_reject_visitor.php?id=<?php echo $visitor['id']; ?>" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to reject this visitor?')">Reject</a>
+                                <?php else: ?>
+                                  <button class="btn btn-secondary btn-sm" disabled>Rejected</button>
+                                <?php endif; ?>
+                              </td>
+                            </tr>
+                        <?php
                           }
                         } else {
-                          echo "<tr><td colspan='5'>No visitors found</td></tr>";
+                          echo "<tr><td colspan='7'>No visitors found</td></tr>";
                         }
                         ?>
                       </tbody>
@@ -381,7 +402,89 @@ include("../session/session_check.php");
                 </div>
               </div>
             </div>
+          </div>
 
+          <!-- Add Visitor Modal -->
+          <div class="modal fade" id="addVisitorModal" tabindex="-1" role="dialog" aria-labelledby="addVisitorModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="addVisitorModalLabel">Add Visitor</h5>
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+                <form action="action_add_visitor.php" method="POST">
+                  <div class="modal-body">
+                    <div class="form-group">
+                      <label>Visitor Name</label>
+                      <input type="text" name="name" class="form-control" required placeholder="Enter visitor name">
+                    </div>
+                    <div class="form-group">
+                      <label>Contact Number</label>
+                      <input type="text" name="phone" class="form-control" required placeholder="Enter phone number">
+                    </div>
+                    <div class="form-group">
+                      <label>Select User (Added By)</label>
+                      <select name="user_id" class="form-control" required>
+                        <option value="">Select User</option>
+                        <?php
+                        $user_sql = "SELECT id, name FROM user ORDER BY name";
+                        $user_res = mysqli_query($conn, $user_sql);
+                        while ($u = mysqli_fetch_assoc($user_res)) {
+                          $selected = ($u['id'] == $_SESSION['userid']) ? "selected" : "";
+                          echo "<option value='{$u['id']}' $selected>{$u['name']}</option>";
+                        }
+                        ?>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label>Select Flat (Optional)</label>
+                      <select name="flat_id" class="form-control">
+                        <option value="">No Flat / Personal</option>
+                        <?php
+                        $flat_sql = "SELECT id, flat_number, block_number FROM flats ORDER BY block_number, flat_number";
+                        $flat_res = mysqli_query($conn, $flat_sql);
+                        while ($flat = mysqli_fetch_assoc($flat_res)) {
+                          echo "<option value='{$flat['id']}'>{$flat['flat_number']} - {$flat['block_number']}</option>";
+                        }
+                        ?>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label>Visitor Address</label>
+                      <textarea name="address" class="form-control" placeholder="Enter address"></textarea>
+                    </div>
+                    <div class="form-group">
+                      <label>Person to Meet</label>
+                      <input type="text" name="person_to_meet" class="form-control" placeholder="Optional">
+                    </div>
+                    <div class="form-group">
+                      <label>Reason</label>
+                      <input type="text" name="reason" class="form-control" placeholder="Reason for visit">
+                    </div>
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label>Date</label>
+                          <input type="date" name="date" class="form-control" value="<?php echo date('Y-m-d'); ?>" required>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label>Time</label>
+                          <input type="time" name="time" class="form-control" value="<?php echo date('H:i'); ?>" required>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Save Visitor</button>
+                  </div>
+                </form>
+              </div>
+            </div>
           </div>
 
 
@@ -394,12 +497,10 @@ include("../session/session_check.php");
     <!-- container-scroller -->
 
     <!-- plugins:js -->
-    <script src="vendors/js/vendor.bundle.base.js"></script>
-    <!-- endinject -->
-    <!-- Plugin js for this page -->
-    <script src="vendors/chart.js/Chart.min.js"></script>
-    <script src="vendors/datatables.net/jquery.dataTables.js"></script>
-    <script src="vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+    <script src="../vendors/js/vendor.bundle.base.js"></script>
+    <script src="../vendors/chart.js/Chart.min.js"></script>
+    <script src="../vendors/datatables.net/jquery.dataTables.js"></script>
+    <script src="../vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
     <script src="js/dataTables.select.min.js"></script>
 
     <!-- End plugin js for this page -->

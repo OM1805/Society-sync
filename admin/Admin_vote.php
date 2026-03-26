@@ -1,3 +1,8 @@
+<?php
+include("../database/connection.php");
+include("../session/session_start.php");
+include("../session/session_check.php");
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,13 +12,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>Society Sync</title>
   <!-- plugins:css -->
-  <link rel="stylesheet" href="vendors/feather/feather.css">
-  <link rel="stylesheet" href="vendors/ti-icons/css/themify-icons.css">
-  <link rel="stylesheet" href="vendors/css/vendor.bundle.base.css">
-  <!-- endinject -->
-  <!-- Plugin css for this page -->
-  <link rel="stylesheet" href="vendors/datatables.net-bs4/dataTables.bootstrap4.css">
-  <link rel="stylesheet" href="vendors/ti-icons/css/themify-icons.css">
+  <link rel="stylesheet" href="../vendors/feather/feather.css">
+  <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
+  <link rel="stylesheet" href="../vendors/css/vendor.bundle.base.css">
+  <link rel="stylesheet" href="../vendors/datatables.net-bs4/dataTables.bootstrap4.css">
+  <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
   <link rel="stylesheet" type="text/css" href="js/select.dataTables.min.css">
   <!-- End plugin css for this page -->
   <!-- inject:css -->
@@ -306,9 +309,15 @@
             <div class="col-md-12 grid-margin">
               <div class="row">
                 <div class="col-12 col-xl-8 mb-4 mb-xl-0">
-                  <h3 class="font-weight-bold"> Chairman Name-</h3>
-                  <h6 class="font-weight-normal mb-0">Login ID-  </h6>
-                  
+                  <?php
+                  $sql_admin = "SELECT name, email FROM user WHERE email = '" . $_SESSION['username'] . "'";
+                  $result_admin = mysqli_query($conn, $sql_admin);
+                  $row_admin = mysqli_fetch_assoc($result_admin);
+                  $admin_name = $row_admin ? $row_admin['name'] : 'Admin';
+                  $admin_email = $row_admin ? $row_admin['email'] : $_SESSION['username'];
+                  ?>
+                  <h3 class="font-weight-bold"> Chairman Name - <?php echo htmlspecialchars($admin_name); ?></h3>
+                  <h6 class="font-weight-normal mb-0">Login ID - <?php echo htmlspecialchars($admin_email); ?></h6>
                 </div>
                 
                 <div class="col-12 col-xl-4">
@@ -320,7 +329,30 @@
               
             </div>
           </div>
-          <div class="col-md-6 grid-margin transparent">
+          <?php
+          $sql_poll = "SELECT * FROM voting_poll WHERE id = 1";
+          $result_poll = mysqli_query($conn, $sql_poll);
+          if ($result_poll) {
+              $poll = mysqli_fetch_assoc($result_poll);
+              $c1_name = $poll ? $poll['candidate_1'] : '--';
+              $c2_name = $poll ? $poll['candidate_2'] : '--';
+          } else {
+              $c1_name = '--';
+              $c2_name = '--';
+          }
+
+          $sql_tally = "SELECT voted_for, COUNT(*) as vote_count FROM votes GROUP BY voted_for";
+          $result_tally = mysqli_query($conn, $sql_tally);
+          $votes_1 = 0;
+          $votes_2 = 0;
+          if ($result_tally) {
+              while ($t_row = mysqli_fetch_assoc($result_tally)) {
+                  if ($t_row['voted_for'] == 1) $votes_1 = $t_row['vote_count'];
+                  else if ($t_row['voted_for'] == 2) $votes_2 = $t_row['vote_count'];
+              }
+          }
+          ?>
+          <div class="col-md-12 grid-margin transparent">
             <div class="row">
               <div class="col-md-6 mb-4 stretch-card transparent">
                 <h2>Voting</h2>
@@ -328,37 +360,34 @@
                 
             </div>
             <div class="row">
-              <div class="col-md-5 mb-4.5 stretch-card transparent">
+              <div class="col-md-4 mb-4 stretch-card transparent">
                 <div class="card card-dark-blue">
                   <div class="card-body">
-                    <a href="add_vote.php"> 
+                    <a href="add_vote.php" style="text-decoration: none;"> 
                     <p class="fs-30 mb-4 pt-4" style="color: azure;">Candidate</p>
-                    <p style="color:azure ; font-size: 11.5px ;" >Enter name of Candidate</p>
+                    <p style="color:azure; font-size: 14px;">Enter name of Candidate</p>
                     </a>
                   </div>
                 </div>
               </div>
-              <div class="col-md-5 mb-4.5 stretch-card transparent">
+              <div class="col-md-4 mb-4 stretch-card transparent">
                 <div class="card card-dark-blue">
                   <div class="card-body">
-                    
                     <p class="fs-30 mb-4 pt-4" style="color: azure;">Candidate-1</p>
-                    <p style="color:azure ; font-size: 11.5px ;" >--</p>
-                    
+                    <p style="color:azure; font-size: 14px;"><?php echo htmlspecialchars($c1_name); ?></p>
+                    <div style="font-size: 18px; font-weight: bold; color: #ffeb3b; margin-top: 10px;"><?php echo $votes_1; ?> Votes</div>
                   </div>
                 </div>
               </div>
-              <div class="col-md-5 mb-4.5 stretch-card transparent">
+              <div class="col-md-4 mb-4 stretch-card transparent">
                 <div class="card card-dark-blue">
                   <div class="card-body">
-                     
                     <p class="fs-30 mb-4 pt-4" style="color: azure;">Candidate-2</p>
-                    <p style="color:azure ; font-size: 11.5px ;" >--</p>
-                  
+                    <p style="color:azure; font-size: 14px;"><?php echo htmlspecialchars($c2_name); ?></p>
+                    <div style="font-size: 18px; font-weight: bold; color: #ffeb3b; margin-top: 10px;"><?php echo $votes_2; ?> Votes</div>
                   </div>
                 </div>
               </div>
-              
             </div>
             
           </div>
@@ -374,12 +403,10 @@
   <!-- container-scroller -->
 
   <!-- plugins:js -->
-  <script src="vendors/js/vendor.bundle.base.js"></script>
-  <!-- endinject -->
-  <!-- Plugin js for this page -->
-  <script src="vendors/chart.js/Chart.min.js"></script>
-  <script src="vendors/datatables.net/jquery.dataTables.js"></script>
-  <script src="vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+  <script src="../vendors/js/vendor.bundle.base.js"></script>
+  <script src="../vendors/chart.js/Chart.min.js"></script>
+  <script src="../vendors/datatables.net/jquery.dataTables.js"></script>
+  <script src="../vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
   <script src="js/dataTables.select.min.js"></script>
 
   <!-- End plugin js for this page -->

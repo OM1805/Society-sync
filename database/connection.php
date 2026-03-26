@@ -1,11 +1,12 @@
 <?php
+$host = "127.0.0.1";
+$user = "root";
+$password = ""; // IMPORTANT: keep this empty string
+$database = "society sync";
 
-// Create connection
-$conn = mysqli_connect("localhost","root","","societysync");
+$conn = mysqli_connect($host, $user, $password, $database, 3307);
 
-// Check connection
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
 }
-
 ?>

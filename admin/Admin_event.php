@@ -12,13 +12,11 @@ include("../session/session_check.php");
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>Society Sync</title>
   <!-- plugins:css -->
-  <link rel="stylesheet" href="vendors/feather/feather.css">
-  <link rel="stylesheet" href="vendors/ti-icons/css/themify-icons.css">
-  <link rel="stylesheet" href="vendors/css/vendor.bundle.base.css">
-  <!-- endinject -->
-  <!-- Plugin css for this page -->
-  <link rel="stylesheet" href="vendors/datatables.net-bs4/dataTables.bootstrap4.css">
-  <link rel="stylesheet" href="vendors/ti-icons/css/themify-icons.css">
+  <link rel="stylesheet" href="../vendors/feather/feather.css">
+  <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
+  <link rel="stylesheet" href="../vendors/css/vendor.bundle.base.css">
+  <link rel="stylesheet" href="../vendors/datatables.net-bs4/dataTables.bootstrap4.css">
+  <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
   <link rel="stylesheet" type="text/css" href="js/select.dataTables.min.css">
   <!-- End plugin css for this page -->
   <!-- inject:css -->
@@ -317,9 +315,13 @@ include("../session/session_check.php");
             <div class="col-md-12 grid-margin">
               <div class="row">
                 <div class="col-12 col-xl-8 mb-4 mb-xl-0">
-                  <h3 class="font-weight-bold"> Chairman Name-</h3>
-                  <h6 class="font-weight-normal mb-0">Login ID- </h6>
-
+                  <?php
+                  $sql = "SELECT * FROM user WHERE email = '$_SESSION[username]'";
+                  $result = mysqli_query($conn, $sql);
+                  $row = mysqli_fetch_assoc($result);
+                  ?>
+                  <h3 class="font-weight-bold">Welcome <?php echo $row['name']; ?></h3>
+                  <h6 class="font-weight-normal mb-0">You have connect with <span style="color: saddlebrown;">Society Sync</span></h6>
                 </div>
 
                 <div class="col-12 col-xl-4">
@@ -421,12 +423,10 @@ include("../session/session_check.php");
       <!-- container-scroller -->
 
       <!-- plugins:js -->
-      <script src="vendors/js/vendor.bundle.base.js"></script>
-      <!-- endinject -->
-      <!-- Plugin js for this page -->
-      <script src="vendors/chart.js/Chart.min.js"></script>
-      <script src="vendors/datatables.net/jquery.dataTables.js"></script>
-      <script src="vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+      <script src="../vendors/js/vendor.bundle.base.js"></script>
+      <script src="../vendors/chart.js/Chart.min.js"></script>
+      <script src="../vendors/datatables.net/jquery.dataTables.js"></script>
+      <script src="../vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
       <script src="js/dataTables.select.min.js"></script>
 
       <!-- End plugin js for this page -->

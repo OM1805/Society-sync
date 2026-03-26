@@ -12,13 +12,11 @@ include("../session/session_check.php");
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>Society Sync</title>
   <!-- plugins:css -->
-  <link rel="stylesheet" href="vendors/feather/feather.css">
-  <link rel="stylesheet" href="vendors/ti-icons/css/themify-icons.css">
-  <link rel="stylesheet" href="vendors/css/vendor.bundle.base.css">
-  <!-- endinject -->
-  <!-- Plugin css for this page -->
-  <link rel="stylesheet" href="vendors/datatables.net-bs4/dataTables.bootstrap4.css">
-  <link rel="stylesheet" href="vendors/ti-icons/css/themify-icons.css">
+  <link rel="stylesheet" href="../vendors/feather/feather.css">
+  <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
+  <link rel="stylesheet" href="../vendors/css/vendor.bundle.base.css">
+  <link rel="stylesheet" href="../vendors/datatables.net-bs4/dataTables.bootstrap4.css">
+  <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
   <link rel="stylesheet" type="text/css" href="js/select.dataTables.min.css">
   <!-- End plugin css for this page -->
   <!-- inject:css -->
@@ -52,138 +50,29 @@ include("../session/session_check.php");
           </li>
         </ul>
         <ul class="navbar-nav navbar-nav-right">
-          <li class="nav-item dropdown">
-            <a class="nav-link count-indicator dropdown-toggle" id="notificationDropdown" href="#" data-toggle="dropdown">
-              <i class="icon-bell mx-0"></i>
-              <span class="count"></span>
-            </a>
-            <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list" aria-labelledby="notificationDropdown">
-              <p class="mb-0 font-weight-normal float-left dropdown-header">Notifications</p>
-              <a class="dropdown-item preview-item">
-                <div class="preview-thumbnail">
-                  <div class="preview-icon bg-success">
-                    <i class="ti-info-alt mx-0"></i>
-                  </div>
-                </div>
-                <div class="preview-item-content">
-                  <h6 class="preview-subject font-weight-normal">Application Error</h6>
-                  <p class="font-weight-light small-text mb-0 text-muted">
-                    Just now
-                  </p>
-                </div>
-              </a>
-              <a class="dropdown-item preview-item">
-                <div class="preview-thumbnail">
-                  <div class="preview-icon bg-warning">
-                    <i class="ti-settings mx-0"></i>
-                  </div>
-                </div>
-                <div class="preview-item-content">
-                  <h6 class="preview-subject font-weight-normal">Settings</h6>
-                  <p class="font-weight-light small-text mb-0 text-muted">
-                    Private message
-                  </p>
-                </div>
-              </a>
-              <a class="dropdown-item preview-item">
-                <div class="preview-thumbnail">
-                  <div class="preview-icon bg-info">
-                    <i class="ti-user mx-0"></i>
-                  </div>
-                </div>
-                <div class="preview-item-content">
-                  <h6 class="preview-subject font-weight-normal">New user registration</h6>
-                  <p class="font-weight-light small-text mb-0 text-muted">
-                    2 days ago
-                  </p>
-                </div>
-              </a>
-            </div>
-          </li>
+          
           <li class="nav-item nav-profile dropdown">
             <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
               <img src="images/faces/face28.jpg" alt="profile" />
             </a>
             <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="profileDropdown">
-              <a class="dropdown-item">
-                <i class="ti-settings text-primary"></i>
-                Settings
-              </a>
+             
               <a class="dropdown-item" href="../login/logout.php">
                 <i class="ti-power-off text-primary"></i>
                 Logout
               </a>
             </div>
           </li>
-          <li class="nav-item nav-settings d-none d-lg-flex">
-            <a class="nav-link" href="#">
-              <i class="icon-ellipsis"></i>
-            </a>
-          </li>
+          
         </ul>
-        <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
-          <span class="icon-menu"></span>
-        </button>
+        
       </div>
     </nav>
     <!-- partial -->
     <div class="container-fluid page-body-wrapper">
       <!-- partial:partials/_settings-panel.html -->
-      <div class="theme-setting-wrapper">
-        <div id="settings-trigger"><i class="ti-settings"></i></div>
-        <div id="theme-settings" class="settings-panel">
-          <i class="settings-close ti-close"></i>
-          <p class="settings-heading">SIDEBAR SKINS</p>
-          <div class="sidebar-bg-options selected" id="sidebar-light-theme">
-            <div class="img-ss rounded-circle bg-light border mr-3"></div>Light
-          </div>
-          <div class="sidebar-bg-options" id="sidebar-dark-theme">
-            <div class="img-ss rounded-circle bg-dark border mr-3"></div>Dark
-          </div>
-          <p class="settings-heading mt-2">HEADER SKINS</p>
-          <div class="color-tiles mx-0 px-4">
-            <div class="tiles success"></div>
-            <div class="tiles warning"></div>
-            <div class="tiles danger"></div>
-            <div class="tiles info"></div>
-            <div class="tiles dark"></div>
-            <div class="tiles default"></div>
-          </div>
-        </div>
-      </div>
-      <div id="right-sidebar" class="settings-panel">
-        <i class="settings-close ti-close"></i>
-        <div class="tab-content" id="setting-content">
-          <div class="tab-pane fade show active scroll-wrapper" id="todo-section" role="tabpanel" aria-labelledby="todo-section">
-            <div class="add-items d-flex px-3 mb-0">
-              <form class="form w-100">
-                <!-- <div class="form-group d-flex">
-                  <input type="text" class="form-control todo-list-input" placeholder="Add To-do">
-                  <button type="submit" class="add btn btn-primary todo-list-add-btn" id="add-task">Add</button>
-                </div> -->
-              </form>
-            </div>
-            <h4 class="px-3 text-muted mt-5 font-weight-light mb-0">Events</h4>
-            <div class="events pt-4 px-3">
-              <div class="wrapper d-flex mb-2">
-                <i class="ti-control-record text-primary mr-2"></i>
-                <span>Feb 11 2018</span>
-              </div>
-              <p class="mb-0 font-weight-thin text-gray">Creating component page build a js</p>
-              <p class="text-gray mb-0">The total number of sessions</p>
-            </div>
-            <div class="events pt-4 px-3">
-              <div class="wrapper d-flex mb-2">
-                <i class="ti-control-record text-primary mr-2"></i>
-                <span>Feb 7 2018</span>
-              </div>
-              <p class="mb-0 font-weight-thin text-gray">Meeting with Alisa</p>
-              <p class="text-gray mb-0 ">Call Sarah Graves</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
+      
+     
       <!-- partial -->
       <!-- partial:partials/_sidebar.html -->
       <nav class="sidebar sidebar-offcanvas" id="sidebar">
@@ -257,9 +146,13 @@ include("../session/session_check.php");
             <div class="col-md-12 grid-margin">
               <div class="row">
                 <div class="col-12 col-xl-8 mb-4 mb-xl-0">
-                  <h3 class="font-weight-bold"> Chairman Name-</h3>
-                  <h6 class="font-weight-normal mb-0">Login ID- </h6>
-
+                  <?php
+                  $sql = "SELECT * FROM user WHERE email = '$_SESSION[username]'";
+                  $result = mysqli_query($conn, $sql);
+                  $row = mysqli_fetch_assoc($result);
+                  ?>
+                  <h3 class="font-weight-bold">Welcome <?php echo $row['name']; ?></h3>
+                  <h6 class="font-weight-normal mb-0">You have connect with <span style="color: saddlebrown;">Society Sync</span></h6>
                 </div>
 
                 <div class="col-12 col-xl-4">
@@ -273,10 +166,20 @@ include("../session/session_check.php");
           </div>
           <!-- Total Funds and Expences -->
           <?php
-          $sql = "SELECT SUM(amount) AS total_fund FROM bills WHERE STATUS='paid' AND category='maintenance'";
+          $sql = "SELECT SUM(b.amount + CASE WHEN b.status = 'paid' AND b.paid_date > b.due_date THEN 500 ELSE 0 END) AS total_fund
+          FROM bills b WHERE b.status='paid' AND b.category='Maintenance'";
           $result = mysqli_query($conn, $sql);
           $row = mysqli_fetch_assoc($result);
           $total_amount = $row['total_fund'];
+          
+          // Get total expenses
+          $sql_total_exp = "SELECT SUM(amount) AS total_expenses FROM expenses";
+          $result_total_exp = mysqli_query($conn, $sql_total_exp);
+          $row_total_exp = mysqli_fetch_assoc($result_total_exp);
+          $total_expenses = $row_total_exp['total_expenses'] ? $row_total_exp['total_expenses'] : 0;
+          
+          // Calculate remaining fund
+          $remaining_fund = $total_amount - $total_expenses;
           ?>
           <div class="col-md-6 grid-margin transparent">
             <div class="row">
@@ -284,26 +187,21 @@ include("../session/session_check.php");
                 <div class="card card-tale">
                   <a href="Admin_Maintanence.php">
                     <div class="card-body">
-                      <p class="mb-4" style="color: azure;">Fund</p>
-                      <p class="fs-30 mb-2" style="color: azure;">₹<?php echo $total_amount; ?></p>
-                      <p style="color: azure;">Total Fund</p>
+                      <p class="mb-2" style="color: azure;">Fund Collected</p>
+                      <p class="fs-20 mb-4" style="color: azure;">₹<?php echo number_format($total_amount, 2); ?></p>
+                      <p class="mb-2" style="color: azure;">Remaining Fund</p>
+                      <p class="fs-30" style="color: azure;">₹<?php echo number_format($remaining_fund, 2); ?></p>
                     </div>
                   </a>
                 </div>
               </div>
-              <?php
-              $sql = "SELECT SUM(amount) AS total_expense FROM expenses WHERE MONTH(date) = MONTH(CURRENT_DATE()) AND YEAR(date) = YEAR(CURRENT_DATE())";
-              $result = mysqli_query($conn, $sql);
-              $row = mysqli_fetch_assoc($result);
-              $total_expense = $row['total_expense'];
-              ?>
               <div class="col-md-6 mb-4 stretch-card transparent">
                 <div class="card card-dark-blue">
                   <a href="Admin_expense.php">
                     <div class="card-body">
-                      <p class="mb-4" style="color: azure;">Expenses</p>
-                      <p class="fs-30 mb-2" style="color: azure;">₹<?php echo $total_expense ? $total_expense : '0'; ?></p>
-                      <small style="color: azure;">Total expenses of ths month</small>
+                      <p class="mb-4" style="color: azure;">Total Expenses</p>
+                      <p class="fs-30 mb-2" style="color: azure;">₹<?php echo number_format($total_expenses, 2); ?></p>
+                      <small style="color: azure;">All time expenses</small>
                     </div>
                   </a>
                 </div>
@@ -326,7 +224,59 @@ include("../session/session_check.php");
 
           <?php $sql = "SELECT * FROM expenses";
           $result = mysqli_query($conn, $sql);
+          
+          // Get last expense (order by ID DESC to ensure we get the most recently added)
+          $sql_last_exp = "SELECT * FROM expenses ORDER BY id DESC LIMIT 1";
+          $result_last_exp = mysqli_query($conn, $sql_last_exp);
+          $last_expense = mysqli_fetch_assoc($result_last_exp);
+          
+          // Determine current year based on latest expense date
+          if ($last_expense) {
+            $current_year = date('Y', strtotime($last_expense['date']));
+          } else {
+            $current_year = date('Y'); // Default to current year if no expenses
+          }
+          
+          // Calculate current year total expenses (based on latest expense year)
+          $sql_current_year = "SELECT SUM(amount) AS current_year_total FROM expenses WHERE YEAR(date) = $current_year";
+          $result_current_year = mysqli_query($conn, $sql_current_year);
+          $row_current_year = mysqli_fetch_assoc($result_current_year);
+          $current_year_total = $row_current_year['current_year_total'] ? $row_current_year['current_year_total'] : 0;
+          
+          // Calculate previous year total expenses (current year - 1)
+          $previous_year = $current_year - 1;
+          $sql_previous_year = "SELECT SUM(amount) AS previous_year_total FROM expenses WHERE YEAR(date) = $previous_year";
+          $result_previous_year = mysqli_query($conn, $sql_previous_year);
+          $row_previous_year = mysqli_fetch_assoc($result_previous_year);
+          $previous_year_total = $row_previous_year['previous_year_total'] ? $row_previous_year['previous_year_total'] : 0;
           ?>
+          <div class="row">
+            <div class="col-md-4">
+              <?php if ($last_expense): ?>
+              <div class="alert alert-info">
+                <strong>Last Expense:</strong><br>
+                ₹<?php echo number_format($last_expense['amount'], 2); ?><br>
+                <small><?php echo $last_expense['description']; ?> (<?php echo $last_expense['date']; ?>)</small>
+              </div>
+              <?php else: ?>
+              <div class="alert alert-warning">
+                <strong>No expenses recorded yet</strong>
+              </div>
+              <?php endif; ?>
+            </div>
+            <div class="col-md-4">
+              <div class="alert alert-success">
+                <strong>Current Year (<?php echo $current_year; ?>) Total:</strong><br>
+                ₹<?php echo number_format($current_year_total, 2); ?>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="alert alert-secondary">
+                <strong>Previous Year (<?php echo $previous_year; ?>) Total:</strong><br>
+                ₹<?php echo number_format($previous_year_total, 2); ?>
+              </div>
+            </div>
+          </div>
           <div class="row">
             <div class="col-md-12 grid-margin stretch-card">
               <div class="card">
@@ -348,19 +298,22 @@ include("../session/session_check.php");
                             Date
                           </th>
                           <th>
-                            Method
-                          </th>
-                          <th>
-                            Pay to
-                          </th>
-                          <th>
                             Description
                           </th>
                           <th>
                             Amount
                           </th>
                           <th>
+                            Payment Method
+                          </th>
+                          <th>
+                            Payee Details
+                          </th>
+                          <th>
                             Total
+                          </th>
+                          <th>
+                            Action
                           </th>
 
 
@@ -369,20 +322,23 @@ include("../session/session_check.php");
                       <tbody>
                         <?php
                         if (mysqli_num_rows($result) > 0) {
+                          $running_total = 0; // Initialize running total
                           // output data of each row
                           while ($row = mysqli_fetch_assoc($result)) {
+                            $running_total += $row["amount"]; // Add current amount to running total
                             echo "<tr>";
                             echo "<td>" . $row["id"] . "</td>";
                             echo "<td>" . $row["date"] . "</td>";
-                            echo "<td>" . $row["category"] . "</td>";
                             echo "<td>" . $row["description"] . "</td>";
                             echo "<td>₹" . $row["amount"] . "</td>";
                             echo "<td>" . $row["payment_method"] . "</td>";
                             echo "<td>" . $row["payee"] . "</td>";
+                            echo "<td>₹" . number_format($running_total, 2) . "</td>";
+                            echo "<td><button class='btn btn-danger btn-sm' onclick='deleteExpense(" . $row["id"] . ")'>Delete</button></td>";
                             echo "</tr>";
                           }
                         } else {
-                          echo "<tr><td colspan='7'>No expenses found</td></tr>";
+                          echo "<tr><td colspan='8'>No expenses found</td></tr>";
                         }
                         ?>
                       </tbody>
@@ -407,14 +363,37 @@ include("../session/session_check.php");
     document.getElementById('downloadButton').addEventListener('click', function() {
       window.location.href = '../pdf maker/generate_expenses_pdf.php';
     });
+
+    function deleteExpense(id) {
+      if (confirm('Are you sure you want to delete this expense?')) {
+        fetch('delete_expense.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: 'id=' + id
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            alert('Expense deleted successfully');
+            location.reload();
+          } else {
+            alert('Error: ' + data.message);
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          alert('An error occurred while deleting the expense');
+        });
+      }
+    }
   </script>
   <!-- plugins:js -->
-  <script src="vendors/js/vendor.bundle.base.js"></script>
-  <!-- endinject -->
-  <!-- Plugin js for this page -->
-  <script src="vendors/chart.js/Chart.min.js"></script>
-  <script src="vendors/datatables.net/jquery.dataTables.js"></script>
-  <script src="vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+  <script src="../vendors/js/vendor.bundle.base.js"></script>
+  <script src="../vendors/chart.js/Chart.min.js"></script>
+  <script src="../vendors/datatables.net/jquery.dataTables.js"></script>
+  <script src="../vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
   <script src="js/dataTables.select.min.js"></script>
 
   <!-- End plugin js for this page -->

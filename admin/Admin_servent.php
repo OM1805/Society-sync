@@ -1,3 +1,8 @@
+<?php
+include("../database/connection.php");
+include("../session/session_start.php");
+include("../session/session_check.php");
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,15 +10,13 @@
   <!-- Required meta tags -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <title>Skydash Admin</title>
+  <title>Society Sync</title>
   <!-- plugins:css -->
-  <link rel="stylesheet" href="vendors/feather/feather.css">
-  <link rel="stylesheet" href="vendors/ti-icons/css/themify-icons.css">
-  <link rel="stylesheet" href="vendors/css/vendor.bundle.base.css">
-  <!-- endinject -->
-  <!-- Plugin css for this page -->
-  <link rel="stylesheet" href="vendors/datatables.net-bs4/dataTables.bootstrap4.css">
-  <link rel="stylesheet" href="vendors/ti-icons/css/themify-icons.css">
+  <link rel="stylesheet" href="../vendors/feather/feather.css">
+  <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
+  <link rel="stylesheet" href="../vendors/css/vendor.bundle.base.css">
+  <link rel="stylesheet" href="../vendors/datatables.net-bs4/dataTables.bootstrap4.css">
+  <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
   <link rel="stylesheet" type="text/css" href="js/select.dataTables.min.css">
   <!-- End plugin css for this page -->
   <!-- inject:css -->
@@ -301,8 +304,13 @@
             <div class="col-md-12 grid-margin">
               <div class="row">
                 <div class="col-12 col-xl-8 mb-4 mb-xl-0">
-                  <h3 class="font-weight-bold">User Name:-</h3>
-                  <h6 class="font-weight-normal mb-0">Login id</h6>
+                  <?php
+                  $sql = "SELECT * FROM user WHERE email = '$_SESSION[username]'";
+                  $result = mysqli_query($conn, $sql);
+                  $row = mysqli_fetch_assoc($result);
+                  ?>
+                  <h3 class="font-weight-bold">Welcome <?php echo $row['name']; ?></h3>
+                  <h6 class="font-weight-normal mb-0">You have connect with <span style="color: saddlebrown;">Society Sync</span></h6>
                 </div>
                 <div class="col-12 col-xl-4">
                  <div class="justify-content-end d-flex">
@@ -341,47 +349,47 @@
                         <th>
                           Mobile No
                         </th>
+                        <th>
+                          Action
+                        </th>
                        
                       </tr>
                     </thead>
                     <tbody>
+                      <?php
+                        $sql = "SELECT * FROM servants ORDER BY id DESC";
+                        $result = mysqli_query($conn, $sql);
+                        if ($result && mysqli_num_rows($result) > 0) {
+                          while ($row = mysqli_fetch_assoc($result)) {
+                      ?>
                       <tr>
                         <td class="py-1">
-                          <!-- <img src="images/faces/face1.jpg" alt="image"/> -->
-                          om
+                          <?php echo htmlspecialchars($row['name']); ?>
                         </td>
                         <td>
-                          Herman Beck
+                          <?php echo htmlspecialchars($row['address']); ?>
                         </td>
                         <td>
-                          <p>22</p>
+                          <p><?php echo htmlspecialchars($row['age']); ?></p>
                         </td>
                         <td>
-                         Rs:-800
+                         Rs:-<?php echo htmlspecialchars($row['amount']); ?>
                         </td>
                         <td>
-                          9992038575
+                          <?php echo htmlspecialchars($row['contact']); ?>
+                        </td>
+                        <td>
+                          <a href="action_delete_servent.php?id=<?php echo $row['id']; ?>" onclick="return confirm('Are you sure you want to delete this servant?');" class="btn btn-danger btn-sm">Delete</a>
                         </td>
                       </tr>
+                      <?php
+                          }
+                        } else {
+                      ?>
                       <tr>
-                        <td class="py-1">
-                          <!-- <img src="images/faces/face2.jpg" alt="image"/> -->
-                          <p>gangudai</p>
-                        </td>
-                        <td>
-                          Cook
-                        </td>
-                        <td>
-                          <p>26</p>
-                        </td>
-                        <td>
-                         Rs:-1100
-                        </td>
-                        <td>
-                          1234567890
-                        </td>
+                        <td colspan="6" class="text-center">No servants found. Click "Add" to add a new servant.</td>
                       </tr>
-                      <tr>
+                      <?php } ?>
                     </tbody>
                   </table>
                 </div>
@@ -401,12 +409,10 @@
   <!-- container-scroller -->
 
   <!-- plugins:js -->
-  <script src="vendors/js/vendor.bundle.base.js"></script>
-  <!-- endinject -->
-  <!-- Plugin js for this page -->
-  <script src="vendors/chart.js/Chart.min.js"></script>
-  <script src="vendors/datatables.net/jquery.dataTables.js"></script>
-  <script src="vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+  <script src="../vendors/js/vendor.bundle.base.js"></script>
+  <script src="../vendors/chart.js/Chart.min.js"></script>
+  <script src="../vendors/datatables.net/jquery.dataTables.js"></script>
+  <script src="../vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
   <script src="js/dataTables.select.min.js"></script>
 
   <!-- End plugin js for this page -->

@@ -343,7 +343,7 @@ include("../session/session_check.php");
                   <p class="card-description">
                     Write the name of Candidate.
                   </p>
-                  <form class="forms-sample" method="post" action="action_add_user.php">
+                  <form class="forms-sample" method="post" action="action_add_vote.php">
                     <div class="form-group row">
                       <label for="exampleInputUsername2" class="col-sm-3 col-form-label">Candidate-1</label>
                       <div class="col-sm-9">
@@ -353,7 +353,7 @@ include("../session/session_check.php");
                     <div class="form-group row">
                       <label for="exampleInputUsername2" class="col-sm-3 col-form-label">Candidate-2</label>
                       <div class="col-sm-9">
-                        <input type="number" class="form-control" id="exampleInputUsername2" placeholder="Name of Candidate-2" name="Candidate-2">
+                        <input type="text" class="form-control" id="exampleInputUsername2" placeholder="Name of Candidate-2" name="Candidate-2">
                       </div>
                     </div>
                     

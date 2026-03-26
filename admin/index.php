@@ -310,7 +310,7 @@ include("../session/session_check.php");
             </div>
             <!-- Total Fund -->
             <?php
-            $sql = "SELECT SUM(amount) AS total_fund FROM bills WHERE STATUS='paid' AND category='maintenance'";
+            $sql = "SELECT SUM(b.amount + CASE WHEN b.status = 'paid' AND b.paid_date IS NOT NULL AND b.paid_date > b.due_date THEN 500 ELSE 0 END) AS total_fund FROM bills b WHERE b.STATUS='paid' AND b.category='Maintenance'";
             $result = mysqli_query($conn, $sql);
             $row = mysqli_fetch_assoc($result);
             $total_amount = $row['total_fund'];
@@ -551,6 +551,43 @@ include("../session/session_check.php");
                     </tbody>
                   </table>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Email Configuration Section -->
+        <?php
+        $email_sql = "SELECT * FROM email_settings LIMIT 1";
+        $email_result = mysqli_query($conn, $email_sql);
+        $email_settings = mysqli_fetch_assoc($email_result);
+        ?>
+        <div class="row">
+          <div class="col-md-12 grid-margin stretch-card">
+            <div class="card">
+              <div class="card-body">
+                <h4 class="card-title">Email Configuration (Resend)</h4>
+                <p class="card-description">Configure the verified sender details for your domain.</p>
+                <form class="forms-sample" action="action_update_sender.php" method="POST">
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="sender_email">Sender Email (Must be verified in Resend)</label>
+                        <input type="email" class="form-control" id="sender_email" name="sender_email" 
+                               value="<?php echo htmlspecialchars($email_settings['sender_email'] ?? ''); ?>" 
+                               placeholder="e.g. support@yourdomain.com">
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="sender_name">Sender Name</label>
+                        <input type="text" class="form-control" id="sender_name" name="sender_name" 
+                               value="<?php echo htmlspecialchars($email_settings['sender_name'] ?? 'Society Sync Support'); ?>" 
+                               placeholder="e.g. Society Sync Support">
+                      </div>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary mr-2">Update Email Settings</button>
+                </form>
               </div>
             </div>
           </div>
