@@ -351,6 +351,11 @@ include("../session/session_check.php");
               $result = mysqli_query($conn, $sql);
               $row = mysqli_fetch_assoc($result);
               $unresolved_complaints = $row['unresolved_complaints'];
+
+              $sql = "SELECT COUNT(*) AS upcoming_events FROM events WHERE start_date > NOW()";
+              $result = mysqli_query($conn, $sql);
+              $row = mysqli_fetch_assoc($result);
+              $upcoming_events = $row['upcoming_events'];
               ?>
               <div class="row">
                 <div class="col-md-6 mb-4 mb-lg-0 stretch-card transparent">
@@ -368,8 +373,8 @@ include("../session/session_check.php");
                   <div class="card card-light-danger">
                     <a href="Admin_event.php">
                       <div class="card-body">
-                        <p class="mb-4" style="color: azure;">Events</p>
-                        <p class="fs-30 mb-2" style="color: azure;">0</p>
+                        <p class="mb-4" style="color: azure;">Upcoming Events</p>
+                        <p class="fs-30 mb-2" style="color: azure;"><?php echo $upcoming_events; ?></p>
                         <p>-</p>
                       </div>
                     </a>
@@ -555,43 +560,7 @@ include("../session/session_check.php");
             </div>
           </div>
         </div>
-        <!-- Email Configuration Section -->
-        <?php
-        $email_sql = "SELECT * FROM email_settings LIMIT 1";
-        $email_result = mysqli_query($conn, $email_sql);
-        $email_settings = mysqli_fetch_assoc($email_result);
-        ?>
-        <div class="row">
-          <div class="col-md-12 grid-margin stretch-card">
-            <div class="card">
-              <div class="card-body">
-                <h4 class="card-title">Email Configuration (Resend)</h4>
-                <p class="card-description">Configure the verified sender details for your domain.</p>
-                <form class="forms-sample" action="action_update_sender.php" method="POST">
-                  <div class="row">
-                    <div class="col-md-6">
-                      <div class="form-group">
-                        <label for="sender_email">Sender Email (Must be verified in Resend)</label>
-                        <input type="email" class="form-control" id="sender_email" name="sender_email" 
-                               value="<?php echo htmlspecialchars($email_settings['sender_email'] ?? ''); ?>" 
-                               placeholder="e.g. support@yourdomain.com">
-                      </div>
-                    </div>
-                    <div class="col-md-6">
-                      <div class="form-group">
-                        <label for="sender_name">Sender Name</label>
-                        <input type="text" class="form-control" id="sender_name" name="sender_name" 
-                               value="<?php echo htmlspecialchars($email_settings['sender_name'] ?? 'Society Sync Support'); ?>" 
-                               placeholder="e.g. Society Sync Support">
-                      </div>
-                    </div>
-                  </div>
-                  <button type="submit" class="btn btn-primary mr-2">Update Email Settings</button>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
+
         <!-- main-panel ends -->
       </div>
       <!-- page-body-wrapper ends -->

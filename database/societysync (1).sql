@@ -117,7 +117,7 @@ INSERT INTO `bills` (`id`, `flat_id`, `bill_title`, `amount`, `month`, `paid_dat
 --
 
 CREATE TABLE `complaints` (
-  `id` int(11) UNSIGNED NOT NULL,
+  `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT,
   `user_id` int(11) UNSIGNED NOT NULL,
   `flat_id` int(11) UNSIGNED NOT NULL,
   `description` text COLLATE utf8_unicode_ci NOT NULL,
@@ -276,7 +276,7 @@ CREATE TABLE `user` (
   `name` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `email` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `password` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `role` enum('admin','user') COLLATE utf8_unicode_ci NOT NULL,
+  `role` enum('admin','user','security') COLLATE utf8_unicode_ci NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
@@ -373,7 +373,7 @@ CREATE TABLE `servants` (
 --
 
 CREATE TABLE `visitors` (
-  `id` int(11) UNSIGNED NOT NULL,
+  `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT,
   `flat_id` int(11) UNSIGNED NOT NULL,
   `name` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `phone` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
@@ -516,6 +516,12 @@ ALTER TABLE `user`
 --
 ALTER TABLE `user2`
   MODIFY `admin_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+
+--
+-- AUTO_INCREMENT for table `visitors`
+--
+ALTER TABLE `visitors`
+  MODIFY `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- Constraints for dumped tables

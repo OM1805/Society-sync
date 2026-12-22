@@ -1,0 +1,25 @@
+.container {
+    text-align: center;
+    font-family: sans-serif;
+    margin-top: 80px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.time-block {
+    margin: 0 10px;
+}
+
+.time-block span {
+    display: block;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.label {
+    font-size: 18px;
+}

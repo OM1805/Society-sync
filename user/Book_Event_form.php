@@ -1,3 +1,62 @@
+<?php
+include("../database/connection.php");
+include("../session/session_start.php");
+include("../session/session_check.php");
+
+// Use 'userid' from session, fallback to fetching it if only email is set
+$userid = isset($_SESSION['userid']) ? $_SESSION['userid'] : 0;
+$email = isset($_SESSION['email']) ? $_SESSION['email'] : (isset($_SESSION['username']) ? $_SESSION['username'] : '');
+
+$flat_no = "";
+$flat_id = null;
+if ($userid > 0 || !empty($email)) {
+    // Fetch User Info and Flat ID
+    $user_query = "SELECT u.id, u.name, a.flat_id, f.flat_number, f.block_number 
+                   FROM user u 
+                   LEFT JOIN allotments a ON u.id = a.user_id 
+                   LEFT JOIN flats f ON a.flat_id = f.id 
+                   WHERE u.id = '$userid' OR u.email = '$email' OR u.name = '$email'";
+    $user_result = mysqli_query($conn, $user_query);
+    
+    if ($user_result && mysqli_num_rows($user_result) > 0) {
+        $user_data = mysqli_fetch_assoc($user_result);
+        $userid = $user_data['id'];
+        $flat_id = $user_data['flat_id'];
+        if ($user_data['flat_number']) {
+            $flat_no = $user_data['flat_number'] . " - " . $user_data['block_number'];
+        }
+    }
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $description = isset($_POST['description']) ? mysqli_real_escape_string($conn, trim($_POST['description'])) : '';
+    $contact = isset($_POST['contact']) ? mysqli_real_escape_string($conn, trim($_POST['contact'])) : '';
+    $meeting_date = isset($_POST['meetingDate']) ? mysqli_real_escape_string($conn, $_POST['meetingDate']) : '';
+    $meeting_time = isset($_POST['meetingTime']) ? mysqli_real_escape_string($conn, $_POST['meetingTime']) : '';
+    $flat_id = isset($_POST['flat_id']) ? intval($_POST['flat_id']) : $flat_id;
+
+    if (empty($flat_id) || empty($meeting_date) || empty($meeting_time)) {
+        echo "<script>alert('Missing required fields. Please select a date and time and ensure your flat is allocated.'); window.history.back();</script>";
+        exit;
+    }
+
+    $start_datetime = $meeting_date . ' ' . $meeting_time;
+    $title = 'Event Booking for Flat ' . ($flat_no ?: $flat_id);
+    $location = $flat_no ?: 'Flat ' . $flat_id;
+    $category = 'User Event';
+
+    $insert_sql = "INSERT INTO events (title, description, start_date, end_date, location, flat_id, category) 
+                   VALUES ('$title', '$description', '$start_datetime', '$start_datetime', '$location', '$flat_id', '$category')";
+
+    if (mysqli_query($conn, $insert_sql)) {
+        echo "<script>alert('Event booked successfully.'); window.location.href='events.php';</script>";
+        exit;
+    } else {
+        echo "<script>alert('Error booking event: " . mysqli_real_escape_string($conn, mysqli_error($conn)) . "'); window.history.back();</script>";
+        exit;
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -255,35 +314,36 @@
                     <p class="card-description">
                      Write the information of your event with date and time
                     </p>
-                    <form class="forms-sample">
+                    <form class="forms-sample" method="post" action="Book_Event_form.php">
+                      <input type="hidden" name="flat_id" value="<?php echo htmlspecialchars($flat_id); ?>">
                       <div class="form-group row">
                         <label for="exampleInputUsername2" class="col-sm-3 col-form-label">Flat_No</label>
                         <div class="col-sm-9">
-                          <input type="text" class="form-control" id="exampleInputUsername2" placeholder="Flat_No">
+                          <input type="text" class="form-control" id="exampleInputUsername2" placeholder="Flat_No" value="<?php echo htmlspecialchars($flat_no); ?>" readonly>
                         </div>
                       </div>
                       <div class="form-group row">
                         <label for="exampleTextarea1"  class="col-sm-3 col-form-label">Description</label>
                         <div class="col-sm-9">
-                            <textarea class="form-control" id="exampleTextarea1" rows="4"></textarea>
+                            <textarea class="form-control" id="exampleTextarea1" name="description" rows="4"></textarea>
                         </div>
                       </div>
                       <div class="form-group row">
                         <label for="exampleInputMobile" class="col-sm-3 col-form-label">Contact</label>
                         <div class="col-sm-9">
-                          <input type="text" class="form-control" id="exampleInputMobile" placeholder="Mobile number">
+                          <input type="text" class="form-control" id="exampleInputMobile" name="contact" placeholder="Mobile number">
                         </div>
                       </div>
                       <div class="form-group row">
                         <label for="meetingDate" class="col-sm-3 col-form-label">Date</label>
                         <div class="col-sm-9">
-                            <input type="date" class="form-control" id="meetingDate" name="meetingDate">
+                            <input type="date" class="form-control" id="meetingDate" name="meetingDate" value="<?php echo date('Y-m-d'); ?>">
                         </div>
                       </div>
                       <div class="form-group row">
                         <label for="meetingTime" class="col-sm-3 col-form-label">Time</label>
                         <div class="col-sm-9">
-                            <input type="time" class="form-control" id="meetingTime" name="meetingTime">
+                            <input type="time" class="form-control" id="meetingTime" name="meetingTime" value="<?php echo date('H:i'); ?>">
                         </div>
                       </div>
                       <div class="form-check form-check-flat form-check-primary">

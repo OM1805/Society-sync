@@ -50,7 +50,7 @@ unset($_SESSION['register_error']);
                             <label for="login-check"> Remember Me</label>
                         </div>
                         <div class="two">
-                            <label><a href="forgot_password.php">Forgot password?</a></label>
+                            <label><a href="forgot-password.php">Forgot Password?</a></label>
                         </div>
                     </div>
                 </div>

@@ -269,7 +269,11 @@ include("../session/session_check.php");
 
                       // Check if user has already voted
                       $user_email = $_SESSION['username'];
-                      $voted_check_sql = "SELECT voted_for FROM votes WHERE user_email = '" . mysqli_real_escape_string($conn, $user_email) . "'";
+                      $user_query = "SELECT id FROM user WHERE email = '" . mysqli_real_escape_string($conn, $user_email) . "'";
+                      $user_result = mysqli_query($conn, $user_query);
+                      $user_row = mysqli_fetch_assoc($user_result);
+                      $user_id = $user_row['id'];
+                      $voted_check_sql = "SELECT voted_for FROM votes WHERE user_id = '$user_id'";
                       $voted_check_result = mysqli_query($conn, $voted_check_sql);
                       $has_voted = mysqli_num_rows($voted_check_result) > 0;
                       

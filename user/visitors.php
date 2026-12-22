@@ -32,9 +32,18 @@ if ($userid > 0 || !empty($email)) {
 }
 
 // Fetch Visitors for this user (or their flat for legacy data)
+$message = isset($_GET['message']) ? mysqli_real_escape_string($conn, $_GET['message']) : '';
 $visitor_result = null;
 if ($userid > 0) {
-    $visitor_sql = "SELECT * FROM visitors WHERE user_id = '$userid' OR (flat_id = '$flat_id' AND user_id IS NULL AND '$flat_id' > 0) ORDER BY created_at DESC";
+    $visitor_sql = "SELECT v.*, CASE
+                        WHEN v.is_in_out = 'in' THEN 'approved'
+                        WHEN v.is_in_out = 'out' AND v.out_remark = 'pending' THEN 'pending'
+                        WHEN v.is_in_out = 'out' THEN 'rejected'
+                        ELSE 'pending'
+                      END AS status
+                      FROM visitors v
+                      WHERE v.flat_id = '$flat_id'
+                      ORDER BY v.created_at DESC";
     $visitor_result = mysqli_query($conn, $visitor_sql);
 }
 ?>
@@ -172,6 +181,16 @@ if ($userid > 0) {
             </div>
           </div>
 
+          <?php if (!empty($message)): ?>
+            <div class="row">
+              <div class="col-md-12">
+                <div class="alert alert-success" role="alert">
+                  <?php echo htmlspecialchars($message); ?>
+                </div>
+              </div>
+            </div>
+          <?php endif; ?>
+
           <div class="row">
             <div class="col-md-12 grid-margin stretch-card">
               <div class="card">
@@ -192,7 +211,14 @@ if ($userid > 0) {
                         <?php
                         if ($visitor_result && mysqli_num_rows($visitor_result) > 0) {
                           while ($visitor = mysqli_fetch_assoc($visitor_result)) {
-                            $status_class = ($visitor['status'] == 'approved') ? 'badge-success' : 'badge-danger';
+                            $visitor_status = $visitor['status'];
+                            if ($visitor_status === 'approved') {
+                              $status_class = 'badge-success';
+                            } elseif ($visitor_status === 'pending') {
+                              $status_class = 'badge-warning';
+                            } else {
+                              $status_class = 'badge-danger';
+                            }
                         ?>
                             <tr>
                               <td class="pl-0"><?php echo htmlspecialchars($visitor['name']); ?></td>
@@ -202,7 +228,13 @@ if ($userid > 0) {
                               <td class="text-muted"><?php echo date('h:i a', strtotime($visitor['in_datetime'])); ?></td>
                               <td class="text-muted"><?php echo htmlspecialchars($visitor['phone']); ?></td>
                               <td class="font-weight-medium">
-                                <div class="badge <?php echo $status_class; ?>"><?php echo ucfirst($visitor['status']); ?></div>
+                                <div class="badge <?php echo $status_class; ?>"><?php echo ucfirst($visitor_status); ?></div>
+                                <?php if ($visitor_status === 'pending'): ?>
+                                  <div class="mt-2">
+                                    <a href="action_visitor_decision.php?id=<?php echo $visitor['id']; ?>&decision=approved" class="btn btn-sm btn-success">Allow</a>
+                                    <a href="action_visitor_decision.php?id=<?php echo $visitor['id']; ?>&decision=rejected" class="btn btn-sm btn-danger">Deny</a>
+                                  </div>
+                                <?php endif; ?>
                               </td>
                             </tr>
                         <?php
@@ -231,7 +263,6 @@ if ($userid > 0) {
                 </button>
               </div>
               <form action="action_add_visitor.php" method="POST">
-                <input type="hidden" name="user_id" value="<?php echo $userid; ?>">
                 <input type="hidden" name="flat_id" value="<?php echo $flat_id; ?>">
                 <div class="modal-body">
                   <div class="form-group">

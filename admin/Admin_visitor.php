@@ -321,13 +321,6 @@ include("../session/session_check.php");
                   <h6 class="font-weight-normal mb-0">You have connect with <span style="color: saddlebrown;">Society Sync</span></h6>
                 </div>
 
-                <div class="col-12 col-xl-4">
-                  <div class="justify-content-end d-flex">
-                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addVisitorModal">
-                      Add Visitor
-                    </button>
-                  </div>
-                </div>
               </div>
 
             </div>
@@ -342,7 +335,8 @@ include("../session/session_check.php");
           $sql_visitors = "SELECT v.*, f.flat_number, f.block_number, u.name AS added_by 
                            FROM visitors AS v 
                            LEFT JOIN flats AS f ON v.flat_id = f.id 
-                           LEFT JOIN user AS u ON v.user_id = u.id
+                           LEFT JOIN allotments AS a ON f.id = a.flat_id
+                           LEFT JOIN user AS u ON a.user_id = u.id
                            ORDER BY v.created_at DESC";
           $result_visitors = mysqli_query($conn, $sql_visitors);
           ?>
@@ -368,7 +362,8 @@ include("../session/session_check.php");
                         <?php
                         if (mysqli_num_rows($result_visitors) > 0) {
                           while ($visitor = mysqli_fetch_assoc($result_visitors)) {
-                            $status_class = ($visitor['status'] == 'approved') ? 'badge-success' : 'badge-danger';
+                            $status = ($visitor['is_in_out'] == 'in') ? 'approved' : 'rejected';
+                            $status_class = ($status == 'approved') ? 'badge-success' : 'badge-danger';
                             $flat_info = ($visitor['flat_number']) ? $visitor['flat_number'] . " - " . $visitor['block_number'] : "Personal";
                         ?>
                             <tr>
@@ -380,10 +375,10 @@ include("../session/session_check.php");
                               </td>
                               <td class='text-muted'><?php echo date('h:i a', strtotime($visitor["in_datetime"])); ?></td>
                               <td>
-                                <div class="badge <?php echo $status_class; ?>"><?php echo ucfirst($visitor['status']); ?></div>
+                                <div class="badge <?php echo $status_class; ?>"><?php echo ucfirst($status); ?></div>
                               </td>
                               <td>
-                                <?php if ($visitor['status'] == 'approved'): ?>
+                                <?php if ($status == 'approved'): ?>
                                   <a href="action_reject_visitor.php?id=<?php echo $visitor['id']; ?>" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to reject this visitor?')">Reject</a>
                                 <?php else: ?>
                                   <button class="btn btn-secondary btn-sm" disabled>Rejected</button>
@@ -403,90 +398,6 @@ include("../session/session_check.php");
               </div>
             </div>
           </div>
-
-          <!-- Add Visitor Modal -->
-          <div class="modal fade" id="addVisitorModal" tabindex="-1" role="dialog" aria-labelledby="addVisitorModalLabel" aria-hidden="true">
-            <div class="modal-dialog" role="document">
-              <div class="modal-content">
-                <div class="modal-header">
-                  <h5 class="modal-title" id="addVisitorModalLabel">Add Visitor</h5>
-                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                  </button>
-                </div>
-                <form action="action_add_visitor.php" method="POST">
-                  <div class="modal-body">
-                    <div class="form-group">
-                      <label>Visitor Name</label>
-                      <input type="text" name="name" class="form-control" required placeholder="Enter visitor name">
-                    </div>
-                    <div class="form-group">
-                      <label>Contact Number</label>
-                      <input type="text" name="phone" class="form-control" required placeholder="Enter phone number">
-                    </div>
-                    <div class="form-group">
-                      <label>Select User (Added By)</label>
-                      <select name="user_id" class="form-control" required>
-                        <option value="">Select User</option>
-                        <?php
-                        $user_sql = "SELECT id, name FROM user ORDER BY name";
-                        $user_res = mysqli_query($conn, $user_sql);
-                        while ($u = mysqli_fetch_assoc($user_res)) {
-                          $selected = ($u['id'] == $_SESSION['userid']) ? "selected" : "";
-                          echo "<option value='{$u['id']}' $selected>{$u['name']}</option>";
-                        }
-                        ?>
-                      </select>
-                    </div>
-                    <div class="form-group">
-                      <label>Select Flat (Optional)</label>
-                      <select name="flat_id" class="form-control">
-                        <option value="">No Flat / Personal</option>
-                        <?php
-                        $flat_sql = "SELECT id, flat_number, block_number FROM flats ORDER BY block_number, flat_number";
-                        $flat_res = mysqli_query($conn, $flat_sql);
-                        while ($flat = mysqli_fetch_assoc($flat_res)) {
-                          echo "<option value='{$flat['id']}'>{$flat['flat_number']} - {$flat['block_number']}</option>";
-                        }
-                        ?>
-                      </select>
-                    </div>
-                    <div class="form-group">
-                      <label>Visitor Address</label>
-                      <textarea name="address" class="form-control" placeholder="Enter address"></textarea>
-                    </div>
-                    <div class="form-group">
-                      <label>Person to Meet</label>
-                      <input type="text" name="person_to_meet" class="form-control" placeholder="Optional">
-                    </div>
-                    <div class="form-group">
-                      <label>Reason</label>
-                      <input type="text" name="reason" class="form-control" placeholder="Reason for visit">
-                    </div>
-                    <div class="row">
-                      <div class="col-md-6">
-                        <div class="form-group">
-                          <label>Date</label>
-                          <input type="date" name="date" class="form-control" value="<?php echo date('Y-m-d'); ?>" required>
-                        </div>
-                      </div>
-                      <div class="col-md-6">
-                        <div class="form-group">
-                          <label>Time</label>
-                          <input type="time" name="time" class="form-control" value="<?php echo date('H:i'); ?>" required>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                    <button type="submit" class="btn btn-primary">Save Visitor</button>
-                  </div>
-                </form>
-              </div>
-            </div>
-          </div>
-
 
           <!-- partial -->
         </div>

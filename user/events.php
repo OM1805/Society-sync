@@ -1,3 +1,38 @@
+<?php
+include("../database/connection.php");
+include("../session/session_start.php");
+include("../session/session_check.php");
+
+$userid = isset($_SESSION['userid']) ? $_SESSION['userid'] : 0;
+$email = isset($_SESSION['email']) ? $_SESSION['email'] : (isset($_SESSION['username']) ? $_SESSION['username'] : '');
+$flat_id = 0;
+
+if ($userid > 0 || !empty($email)) {
+    $user_query = "SELECT u.id, a.flat_id 
+                   FROM user u 
+                   LEFT JOIN allotments a ON u.id = a.user_id 
+                   WHERE u.id = '$userid' OR u.email = '$email' OR u.name = '$email' LIMIT 1";
+    $user_result = mysqli_query($conn, $user_query);
+    if ($user_result && mysqli_num_rows($user_result) > 0) {
+        $user_data = mysqli_fetch_assoc($user_result);
+        $userid = $user_data['id'];
+        $flat_id = $user_data['flat_id'];
+    }
+}
+
+$booked_events = [];
+if ($flat_id > 0) {
+    $events_query = "SELECT e.id, e.description, e.start_date, e.end_date, e.location, e.category, f.flat_number, f.block_number 
+                     FROM events e 
+                     LEFT JOIN flats f ON e.flat_id = f.id 
+                     WHERE e.flat_id = '$flat_id' 
+                     ORDER BY e.start_date DESC";
+    $events_result = mysqli_query($conn, $events_query);
+    while ($row = mysqli_fetch_assoc($events_result)) {
+        $booked_events[] = $row;
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -286,35 +321,30 @@
                           <th>Contact</th>
                           <th>date</th>
                           <th>time</th>
-                          <th></th>
+                          <th>Category</th>
+                          <th>Action</th>
                           <th> <a href="Book_Event_form.php"><button type="button" class="btn btn-success">Book Event</button></a></th>
-
-
-
                         </tr>
-
                       </thead>
                       <tbody>
-
-                        <tr>
-                          <td class="font-weight-bold">c_404</td>
-                          <td>birthday</td>
-                          <td> 88667645 </td>
-                          <td>1-2-24</td>
-                          <td>2-3pm</td>
-                          <td></td>
-                          <td></td>
-                        </tr>
-
-                        <tr>
-                          <td class="font-weight-bold">c_403</td>
-                          <td>family function</td>
-                          <td> 88667645 </td>
-                          <td>9-3-24</td>
-                          <td>2-10pm</td>
-                          <td></td>
-                          <td></td>
-                        </tr>
+                        <?php if (!empty($booked_events)): ?>
+                          <?php foreach ($booked_events as $event): ?>
+                            <tr>
+                              <td class="font-weight-bold"><?php echo htmlspecialchars($event['flat_number'] . ' - ' . $event['block_number']); ?></td>
+                              <td><?php echo htmlspecialchars($event['description']); ?></td>
+                              <td><?php echo htmlspecialchars($event['location']); ?></td>
+                              <td><?php echo date('Y-m-d', strtotime($event['start_date'])); ?></td>
+                              <td><?php echo date('H:i', strtotime($event['start_date'])); ?></td>
+                              <td><?php echo htmlspecialchars($event['category']); ?></td>
+                              <td><a href="action_delete_event.php?id=<?php echo $event['id']; ?>" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this event?');">Delete</a></td>
+                              <td></td>
+                            </tr>
+                          <?php endforeach; ?>
+                        <?php else: ?>
+                          <tr>
+                            <td colspan="8">No booked events yet.</td>
+                          </tr>
+                        <?php endif; ?>
                         <!-- <tr>
                            </tr>
                            <tr>

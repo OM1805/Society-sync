@@ -265,7 +265,7 @@ include("../session/session_check.php");
               </div>
 
               <?php
-              $sql = "SELECT SUM(amount) AS total_expense FROM expenses WHERE MONTH(date) = MONTH(CURRENT_DATE()) AND YEAR(date) = YEAR(CURRENT_DATE())";
+              $sql = "SELECT SUM(amount) AS total_expense FROM expenses";
               $result = mysqli_query($conn, $sql);
               $row = mysqli_fetch_assoc($result);
               $total_expense = $row['total_expense'];
@@ -278,7 +278,7 @@ include("../session/session_check.php");
                       <p class="mb-4" style="color: azure;">Expenses</p>
                       <p class="fs-30 mb-2" style="color: azure;">₹<?php echo $total_expense ? $total_expense : '0'; ?></p>
                       </p>
-                      <small style="color: azure;">Total expenses of ths month</small>
+                      <small style="color: azure;">Total expenses</small>
 
                     </div>
                   </a>
@@ -286,13 +286,11 @@ include("../session/session_check.php");
               </div>
               <div class="col-md-6 mb-4 stretch-card transparent">
                 <div class="card card-light-danger">
-                  <a href="Admin_expense.php">
+                  <a href="../pdf maker/generate_maintenance_bills_report.php">
                     <div class="card-body">
-                      <a href="example.pdf" download="example.pdf">
-                        <p class="mb-4" style="color: rgb(252, 255, 240);">Download</p>
-                        <p class="fs-30 mb-2" style="color: rgb(252, 255, 240);"></p>
-                        <small style="color: rgb(252, 255, 240);"></small>
-                      </a>
+                      <p class="mb-4" style="color: rgb(252, 255, 240);">Download</p>
+                      <p class="fs-30 mb-2" style="color: rgb(252, 255, 240);"></p>
+                      <small style="color: rgb(252, 255, 240);">Maintenance Bills Report</small>
                     </div>
                   </a>
                 </div>
@@ -317,15 +315,14 @@ include("../session/session_check.php");
           </div>
           <?php
           $sql = "SELECT b.*, 
-                         IFNULL(u.name, u_alt.name) AS name, 
-                         IFNULL(u.email, u_alt.email) AS email,
-                         IFNULL(CONCAT(f.block_number, '-', f.flat_number), 'Manual/No Flat') AS flat_block,
+                         u.name AS name, 
+                         u.email AS email,
+                         CONCAT(f.block_number, '-', f.flat_number) AS flat_block,
                          DATE(b.due_date) AS due_date
                   FROM bills b
-                  LEFT JOIN user u ON b.user_id = u.id
                   LEFT JOIN flats f ON b.flat_id = f.id
                   LEFT JOIN allotments a ON f.id = a.flat_id
-                  LEFT JOIN user u_alt ON a.user_id = u_alt.id
+                  LEFT JOIN user u ON a.user_id = u.id
                   WHERE b.category = 'Maintenance'";
           $result = mysqli_query($conn, $sql);
           // Calculate total penalties

@@ -6,7 +6,7 @@ include("../session/session_check.php");
 if (isset($_GET['id'])) {
     $id = mysqli_real_escape_string($conn, $_GET['id']);
     
-    $sql = "UPDATE visitors SET status = 'rejected' WHERE id = '$id'";
+    $sql = "UPDATE visitors SET is_in_out = 'out' WHERE id = '$id'";
     
     if (mysqli_query($conn, $sql)) {
         header("Location: Admin_visitor.php");

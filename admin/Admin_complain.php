@@ -2,7 +2,28 @@
 include("../database/connection.php");
 include("../session/session_start.php");
 include("../session/session_check.php");
+
+$complaint_message = '';
+$filter_status = '';
+if (isset($_GET['status'])) {
+  $allowed_status = ['pending', 'in_progress', 'resolved'];
+  $requested_status = trim($_GET['status']);
+  if (in_array($requested_status, $allowed_status, true)) {
+    $filter_status = $requested_status;
+  }
+}
+
+if (isset($_GET['action'], $_GET['id']) && $_GET['action'] === 'delete') {
+  $delete_id = intval($_GET['id']);
+  $delete_sql = "DELETE FROM complaints WHERE id = $delete_id";
+  if ($conn->query($delete_sql) === TRUE) {
+    $complaint_message = 'Complaint deleted successfully.';
+  } else {
+    $complaint_message = 'Error deleting complaint: ' . $conn->error;
+  }
+}
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -343,10 +364,14 @@ include("../session/session_check.php");
 
           </div>
           <!-- Complaints Table -->
-          <?php $sql = "SELECT c.id, u.name, f.flat_number, f.block_number, c.description, c.status, c.created_at
+          <?php
+          $sql = "SELECT c.id, u.name, f.flat_number, f.block_number, c.description, c.status, c.created_at
         FROM complaints AS c
         JOIN user AS u ON c.user_id = u.id
         JOIN flats AS f ON c.flat_id = f.id";
+          if ($filter_status !== '') {
+            $sql .= " WHERE c.status = '$filter_status'";
+          }
           $result = mysqli_query($conn, $sql);
           ?>
           <div class="row">
@@ -354,9 +379,13 @@ include("../session/session_check.php");
               <div class="card">
                 <div class="card-body">
                   <p class="card-title mb-0">Complaints</p>
-
+                  <?php if (!empty($complaint_message)): ?>
+                    <div class="alert alert-info mt-3" role="alert"><?php echo htmlspecialchars($complaint_message); ?></div>
+                  <?php endif; ?>
                   <p class="card-description pt-3">
-                    <button type="button" id="deleteButton" class="btn btn-danger">Delete</button>
+                    <a href="Admin_complain.php" class="btn btn-secondary">Show All</a>
+                    <a href="Admin_complain.php?status=pending" class="btn btn-warning">Show Pending</a>
+                    <a href="Admin_complain.php?status=resolved" class="btn btn-success">Show Resolved</a>
                   </p>
 
                   <div class="table-responsive pt-3">
@@ -383,9 +412,11 @@ include("../session/session_check.php");
                             echo "<td>" . $row["name"] . "</td>";
                             echo "<td>" . $row["flat_number"] . " - " . $row["block_number"] . "</td>";
                             echo "<td>" . $row["description"] . "</td>";
-                            echo "<td class='font-weight-medium'><div class='badge badge-" . ($row["status"] == 'Pending' ? 'warning' : 'success') . "'>" . ucfirst($row["status"]) . "</div></td>";
+                            $status_value = strtolower($row["status"]);
+                            $badge_class = $status_value === 'pending' ? 'warning' : ($status_value === 'in_progress' ? 'info' : 'success');
+                            echo "<td class='font-weight-medium'><div class='badge badge-" . $badge_class . "'>" . ucfirst(str_replace('_', ' ', $status_value)) . "</div></td>";
                             echo "<td>" . $row["created_at"] . "</td>";
-                            echo "<td><a href='complain_resolve.php?id=" . $row["id"] . "'>Resolve</a></td>";
+                            echo "<td><a href='complain_resolve.php?id=" . $row["id"] . "'>Resolve</a> | <a href='Admin_complain.php?action=delete&id=" . $row["id"] . "' onclick=\"return confirm('Delete this complaint?');\">Delete</a></td>";
                             echo "</tr>";
                           }
                         } else {
@@ -409,23 +440,6 @@ include("../session/session_check.php");
       </div>
       <!-- container-scroller -->
       <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-      <script>
-        $(document).ready(function() {
-          $('#deleteButton').click(function() {
-            $.ajax({
-              url: 'delete_old_complaints.php',
-              type: 'POST',
-              success: function(data) {
-                alert(data);
-                location.reload();
-              },
-              error: function() {
-                alert('Error deleting old complaints');
-              }
-            });
-          });
-        });
-      </script>
       <!-- plugins:js -->
       <script src="../vendors/js/vendor.bundle.base.js"></script>
       <script src="../vendors/chart.js/Chart.min.js"></script>

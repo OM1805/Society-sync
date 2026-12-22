@@ -17,8 +17,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 SET paid_amount = '$paid_amount', 
                     payment_method = '$payment_method', 
                     paid_date = '$paid_date',
-                    user_id = '$userid',
-                    status = 'unpaid' 
+                    status = 'paid' 
                 WHERE id = '$bill_id'";
     } else {
         // Find flat_id if user has an allotment
@@ -29,9 +28,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $flat_id = "'" . $a_row['flat_id'] . "'";
         }
 
+        if ($flat_id == "NULL") {
+            echo "<script>alert('No flat allotted to your account. Cannot submit payment.'); window.location.href='Maintainence.php';</script>";
+            exit;
+        }
+
         // Create new bill entry
-        $sql = "INSERT INTO bills (user_id, flat_id, bill_title, amount, month, paid_date, payment_method, paid_amount, status, category) 
-                VALUES ('$userid', $flat_id, 'Maintenance (Manual)', '$paid_amount', '$month', '$paid_date', '$payment_method', '$paid_amount', 'unpaid', 'Maintenance')";
+        $sql = "INSERT INTO bills (flat_id, bill_title, amount, month, paid_date, payment_method, paid_amount, status, category) 
+                VALUES ($flat_id, 'Maintenance (Manual)', '$paid_amount', '$month', '$paid_date', '$payment_method', '$paid_amount', 'unpaid', 'Maintenance')";
     }
 
     if (mysqli_query($conn, $sql)) {

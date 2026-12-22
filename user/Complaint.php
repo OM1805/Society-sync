@@ -3,15 +3,57 @@ include("../database/connection.php");
 include("../session/session_start.php");
 include("../session/session_check.php");
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $subject = $_POST['subject'];
-    $description = $_POST['description'];
-    $userId = $_SESSION['userid'];
-    $status = 'pending';
+$userid = isset($_SESSION['userid']) ? intval($_SESSION['userid']) : 0;
+$email = isset($_SESSION['username']) ? mysqli_real_escape_string($conn, $_SESSION['username']) : '';
 
-    $sql = "INSERT INTO complaints (user_id, flat_id, description, status) 
-          VALUES ('$userId', '$subject', '$description', '$status')";
-    mysqli_query($conn, $sql);
+$flatId = 0;
+$flat_number = '';
+$block_number = '';
+$message = '';
+
+if ($userid > 0 || !empty($email)) {
+    $flat_query = "SELECT u.id AS user_id, a.flat_id, f.flat_number, f.block_number
+        FROM user u
+        LEFT JOIN allotments a ON u.id = a.user_id AND (a.move_out_date IS NULL OR a.move_out_date = '0000-00-00')
+        LEFT JOIN flats f ON a.flat_id = f.id
+        WHERE u.id = '$userid' OR u.email = '$email' OR u.name = '$email'
+        LIMIT 1";
+    $flat_result = mysqli_query($conn, $flat_query);
+    if ($flat_result && mysqli_num_rows($flat_result) > 0) {
+        $flat_data = mysqli_fetch_assoc($flat_result);
+        $userid = intval($flat_data['user_id']);
+        $flatId = intval($flat_data['flat_id']);
+        $flat_number = $flat_data['flat_number'] ?: '';
+        $block_number = $flat_data['block_number'] ?: '';
+    }
+    if ($flatId === 0) {
+        $message = 'No active flat allotment found for this user. Please contact admin if your flat has been assigned.';
+    }
+}
+
+$flat_display = $flat_number !== '' ? $flat_number . ($block_number ? ' - ' . $block_number : '') : 'No flat assigned';
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    if ($flatId == 0) {
+        $message = "No flat assigned to this user. Cannot submit complaint.";
+    } else {
+        $subject = mysqli_real_escape_string($conn, trim($_POST['subject'] ?? ''));
+        $description = mysqli_real_escape_string($conn, trim($_POST['description'] ?? ''));
+        if ($subject === '' || $description === '') {
+            $message = "Please provide both subject and complaint description.";
+        } else {
+            $status = 'pending';
+            $sql = "INSERT INTO complaints (user_id, flat_id, description, status)
+                VALUES ('$userid', '$flatId', '$subject: $description', '$status')";
+            if (mysqli_query($conn, $sql)) {
+                $message = "Complaint submitted successfully.";
+                $subject = '';
+                $description = '';
+            } else {
+                $message = "Error submitting complaint: " . mysqli_error($conn);
+            }
+        }
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -278,10 +320,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     Fill Up the form to add your Compaint
                   </p>
                   <form class="forms-sample" method="post" action="" enctype="multipart/form-data">
+                    <?php if (!empty($message)): ?>
+                      <div class="alert alert-info" role="alert"><?php echo htmlspecialchars($message); ?></div>
+                    <?php endif; ?>
+                    <div class="form-group row">
+                      <label for="flatNumber" class="col-sm-3 col-form-label">Flat Number</label>
+                      <div class="col-sm-9">
+                        <input type="text" class="form-control" id="flatNumber" placeholder="Flat Number" value="<?php echo htmlspecialchars($flat_display); ?>" readonly>
+                      </div>
+                    </div>
                     <div class="form-group row">
                       <label for="exampleInputUsername2" class="col-sm-3 col-form-label">Subject</label>
                       <div class="col-sm-9">
-                        <input type="text" class="form-control" id="exampleInputUsername2" placeholder="Name" name="subject">
+                        <input type="text" class="form-control" id="exampleInputUsername2" placeholder="Subject" name="subject" value="<?php echo htmlspecialchars($subject ?? ''); ?>">
                       </div>
                     </div>
                     <div class="form-group row">

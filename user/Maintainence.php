@@ -18,7 +18,7 @@ $bills_query = "SELECT b.*, f.flat_number, f.block_number
                 FROM bills b
                 LEFT JOIN flats f ON b.flat_id = f.id
                 LEFT JOIN allotments a ON f.id = a.flat_id AND a.user_id = '$userid'
-                WHERE (b.user_id = '$userid' OR a.user_id = '$userid') 
+                WHERE a.user_id = '$userid' 
                 AND b.category = 'Maintenance'
                 ORDER BY b.created_at DESC";
 $bills_result = mysqli_query($conn, $bills_query);
@@ -32,16 +32,17 @@ if ($fund_res && $f_row = mysqli_fetch_assoc($fund_res)) {
 }
 
 // Fetch user's total paid maintenance
-$user_paid_query = "SELECT SUM(amount) as user_paid 
-                    FROM bills 
-                    WHERE user_id = '$userid' AND status='paid' AND category='Maintenance'";
+$user_paid_query = "SELECT SUM(b.amount) as user_paid 
+                    FROM bills b
+                    JOIN allotments a ON b.flat_id = a.flat_id
+                    WHERE a.user_id = '$userid' AND b.status='paid' AND b.category='Maintenance'";
 $user_paid_res = mysqli_query($conn, $user_paid_query);
 
 // Also consider payments made via flat if user_id wasn't set on the bill
 $user_paid_via_flat_query = "SELECT SUM(b.amount) as user_paid_flat
                              FROM bills b
                              JOIN allotments a ON b.flat_id = a.flat_id
-                             WHERE a.user_id = '$userid' AND b.status='paid' AND b.category='Maintenance' AND b.user_id IS NULL";
+                             WHERE a.user_id = '$userid' AND b.status='paid' AND b.category='Maintenance'";
 $user_paid_via_flat_res = mysqli_query($conn, $user_paid_via_flat_query);
 
 $user_total_paid = 0;

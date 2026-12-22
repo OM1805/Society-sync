@@ -311,9 +311,9 @@ include("../session/session_check.php");
                     <div class="col-md-8"><?php echo date('Y-m-d', strtotime($event["end_date"])); ?></div>
                   </div>
                   <div class="row mb-3">
-                    <div class="col-md-4"><b>Download payment receipt</b></div>
+                    <div class="col-md-4"><b>Download Event Certificate</b></div>
                     <div class="col-md-8">
-                    <a href="event_attachment.php?id=<?php echo $event['id']; ?>">download from here</a>
+                      <a href="event_certificate.php?id=<?php echo $event['id']; ?>">Download event certificate</a>
                     </div>
                   </div>
                 </div>

@@ -1,6 +1,6 @@
 <?php
 require('fpdf186/fpdf.php');
-include("../database/connection.php");
+include(__DIR__ . "/../database/connection.php");
 
 if (!isset($_GET['bill_id'])) {
     die("Bill ID not provided");

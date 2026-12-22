@@ -3,6 +3,7 @@
 .idea/
 *.log
 database/mail_config.php
+/mail_config.php
 admin/debug.txt
 admin/debug_delete.txt
 admin/debug_update.txt

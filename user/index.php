@@ -2,6 +2,66 @@
 include("../database/connection.php");
 include("../session/session_start.php");
 include("../session/session_check.php");
+
+$userid = isset($_SESSION['userid']) ? intval($_SESSION['userid']) : 0;
+$email = isset($_SESSION['username']) ? mysqli_real_escape_string($conn, $_SESSION['username']) : '';
+
+$user_name = 'User';
+$flat_number = '';
+$block_number = '';
+$flat_id = 0;
+
+if ($userid > 0 || !empty($email)) {
+    $user_query = "SELECT u.id, u.name, a.flat_id, f.flat_number, f.block_number 
+                   FROM user u 
+                   LEFT JOIN allotments a ON u.id = a.user_id 
+                   LEFT JOIN flats f ON a.flat_id = f.id 
+                   WHERE u.id = '$userid' OR u.email = '$email' OR u.name = '$email' LIMIT 1";
+    $user_result = mysqli_query($conn, $user_query);
+    if ($user_result && mysqli_num_rows($user_result) > 0) {
+        $user_data = mysqli_fetch_assoc($user_result);
+        $userid = intval($user_data['id']);
+        $user_name = $user_data['name'] ?: $user_name;
+        $flat_id = intval($user_data['flat_id']);
+        $flat_number = $user_data['flat_number'] ?: '';
+        $block_number = $user_data['block_number'] ?: '';
+    }
+}
+
+$visitor_count = 0;
+$booked_events_count = 0;
+$recent_visitors = [];
+$servants = [];
+
+if ($flat_id > 0) {
+    $visitor_count_query = "SELECT COUNT(*) AS count FROM visitors WHERE flat_id = '$flat_id'";
+    $visitor_count_result = mysqli_query($conn, $visitor_count_query);
+    if ($visitor_count_result) {
+        $visitor_count = intval(mysqli_fetch_assoc($visitor_count_result)['count']);
+    }
+
+    $booked_events_query = "SELECT COUNT(*) AS count FROM events WHERE flat_id = '$flat_id'";
+    $booked_events_result = mysqli_query($conn, $booked_events_query);
+    if ($booked_events_result) {
+        $booked_events_count = intval(mysqli_fetch_assoc($booked_events_result)['count']);
+    }
+
+    $visitor_list_query = "SELECT name, phone, in_datetime, is_in_out FROM visitors WHERE flat_id = '$flat_id' ORDER BY in_datetime DESC LIMIT 5";
+    $visitor_list_result = mysqli_query($conn, $visitor_list_query);
+    if ($visitor_list_result) {
+        while ($row = mysqli_fetch_assoc($visitor_list_result)) {
+            $recent_visitors[] = $row;
+        }
+    }
+}
+
+$servant_query = "SELECT name, address, age, amount, contact FROM servants ORDER BY id DESC LIMIT 5";
+$servant_result = mysqli_query($conn, $servant_query);
+if ($servant_result) {
+    while ($row = mysqli_fetch_assoc($servant_result)) {
+        $servants[] = $row;
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -298,8 +358,8 @@ include("../session/session_check.php");
                   <div class="card card-dark-blue">
                     <div class="card-body">
                       <p class="mb-4">Visitors</p>
-                      <p class="fs-30 mb-2">---</p>
-                      <p>--</p>
+                      <p class="fs-30 mb-2"><?php echo htmlspecialchars($visitor_count); ?></p>
+                      <p><?php echo htmlspecialchars($flat_number . ($block_number ? ' - ' . $block_number : '')); ?></p>
                     </div>
                   </div>
                 </div>
@@ -310,8 +370,8 @@ include("../session/session_check.php");
 
                     <div class="card-body">
                       <p class="mb-4">Book Events</p>
-                      <p class="fs-30 mb-2">0</p>
-                      <p>--</p>
+                      <p class="fs-30 mb-2"><?php echo htmlspecialchars($booked_events_count); ?></p>
+                      <p>Latest bookings for your flat</p>
                     </div>
                   </div>
                 </div>
@@ -380,70 +440,6 @@ include("../session/session_check.php");
             <div class="col-md-12 grid-margin stretch-card">
               <div class="card">
                 <div class="card-body">
-                  <p class="card-title mb-0">Payed Maintanence</p>
-                  <div class="table-responsive">
-                    <table class="table table-striped table-borderless">
-                      <thead>
-                        <tr>
-                          <th>User</th>
-                          <th>Amount</th>
-                          <th>Date</th>
-                          <th>Status</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td>rushi raval</td>
-                          <td class="font-weight-bold">400/-</td>
-                          <td>21 Sep 2018</td>
-                          <td class="font-weight-medium">
-                            <div class="badge badge-success">Completed</div>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>rushi raval</td>
-                          <td class="font-weight-bold">300/-</td>
-                          <td>13 Jun 2018</td>
-                          <td class="font-weight-medium">
-                            <div class="badge badge-success">Completed</div>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>rushi raval</td>
-                          <td class="font-weight-bold">551/-</td>
-                          <td>28 Sep 2018</td>
-                          <td class="font-weight-medium">
-                            <div class="badge badge-success">Completed</div>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>rushi raval</td>
-                          <td class="font-weight-bold">500/-</td>
-                          <td>30 Jun 2018</td>
-                          <td class="font-weight-medium">
-                            <div class="badge badge-success">Completed</div>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>rushi raval</td>
-                          <td class="font-weight-bold">781/-</td>
-                          <td>01 Nov 2018</td>
-                          <td class="font-weight-medium">
-                            <div class="badge badge-success">Completed</div>
-                          </td>
-                        </tr>
-
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md-12 grid-margin stretch-card">
-              <div class="card">
-                <div class="card-body">
                   <p class="card-title mb-0">Visitor</p>
                   <div class="table-responsive">
                     <table class="table table-borderless">
@@ -457,59 +453,24 @@ include("../session/session_check.php");
                         </tr>
                       </thead>
                       <tbody>
-                        <tr>
-                          <td class="pl-0">Om</td>
-                          <td>
-                            <p class="mb-0"><span class="font-weight-bold mr-2">18/1/24
-                          </td>
-                          <td class="text-muted">6:30pm</td>
-                          <td class="font-weight-medium">
-                            <div class="badge badge-success">Aproved</div>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td class="pl-0">Rishit</td>
-                          <td>
-                            <p class="mb-0"><span class="font-weight-bold mr-2">28/1/24
-                          </td>
-                          <td class="text-muted">4:30pm</td>
-                          <td class="font-weight-medium">
-                            <div class="badge badge-danger">Unapproved</div>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td class="pl-0">Ajay</td>
-                          <td>
-                            <p class="mb-0"><span class="font-weight-bold mr-2">1/1/24
-                          </td>
-                          <td class="text-muted">2:30pm</td>
-                          <td class="font-weight-medium">
-                            <div class="badge badge-danger">Unapproved</div>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td class="pl-0">Rushi</td>
-                          <td>
-                            <p class="mb-0"><span class="font-weight-bold mr-2">8/1/24
-                          </td>
-                          <td class="text-muted">8:30pm</td>
-                          <td class="font-weight-medium">
-                            <div class="badge badge-success">Aproved</div>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td class="pl-0">Pranjal </td>
-                          <td>
-                            <p class="mb-0"><span class="font-weight-bold mr-2">13/1/24
-                          </td>
-                          <td class="text-muted">10:30pm</td>
-                          <td class="font-weight-medium">
-                            <div class="badge badge-success">Aproved</div>
-                          </td>
-                        </tr>
-
-
-
+                        <?php if (!empty($recent_visitors)): ?>
+                          <?php foreach ($recent_visitors as $visitor): ?>
+                            <tr>
+                              <td class="pl-0"><?php echo htmlspecialchars($visitor['name']); ?></td>
+                              <td>
+                                <p class="mb-0"><span class="font-weight-bold mr-2"><?php echo htmlspecialchars(date('d/m/Y', strtotime($visitor['in_datetime']))); ?></span></p>
+                              </td>
+                              <td class="text-muted"><?php echo htmlspecialchars(date('h:i a', strtotime($visitor['in_datetime']))); ?></td>
+                              <td class="font-weight-medium">
+                                <div class="badge <?php echo $visitor['is_in_out'] === 'in' ? 'badge-success' : 'badge-danger'; ?>"><?php echo htmlspecialchars(ucfirst($visitor['is_in_out'])); ?></div>
+                              </td>
+                            </tr>
+                          <?php endforeach; ?>
+                        <?php else: ?>
+                          <tr>
+                            <td colspan="4">No visitors found for your flat.</td>
+                          </tr>
+                        <?php endif; ?>
                       </tbody>
                     </table>
                   </div>
@@ -521,164 +482,33 @@ include("../session/session_check.php");
             <div class="card">
               <div class="card-body">
                 <h4 class="card-title">Servent Details</h4>
-                <p class="card-description">
-                  Add class <code>.table-striped</code>
-                </p>
                 <div class="table-responsive">
                   <table class="table table-striped">
                     <thead>
                       <tr>
-                        <th>
-                          User
-                        </th>
-                        <th>
-                          First name
-                        </th>
-                        <th>
-                          Progress
-                        </th>
-                        <th>
-                          Amount
-                        </th>
-                        <th>
-                          Deadline
-                        </th>
+                        <th>Name</th>
+                        <th>Address</th>
+                        <th>Age</th>
+                        <th>Amount</th>
+                        <th>Contact</th>
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td class="py-1">
-                          <img src="images/faces/face1.jpg" alt="image" />
-                        </td>
-                        <td>
-                          Herman Beck
-                        </td>
-                        <td>
-                          <div class="progress">
-                            <div class="progress-bar bg-success" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
-                          </div>
-                        </td>
-                        <td>
-                          $ 77.99
-                        </td>
-                        <td>
-                          May 15, 2015
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="py-1">
-                          <img src="images/faces/face2.jpg" alt="image" />
-                        </td>
-                        <td>
-                          Messsy Adam
-                        </td>
-                        <td>
-                          <div class="progress">
-                            <div class="progress-bar bg-danger" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-                          </div>
-                        </td>
-                        <td>
-                          $245.30
-                        </td>
-                        <td>
-                          July 1, 2015
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="py-1">
-                          <img src="images/faces/face3.jpg" alt="image" />
-                        </td>
-                        <td>
-                          John Richards
-                        </td>
-                        <td>
-                          <div class="progress">
-                            <div class="progress-bar bg-warning" role="progressbar" style="width: 90%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-                          </div>
-                        </td>
-                        <td>
-                          $138.00
-                        </td>
-                        <td>
-                          Apr 12, 2015
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="py-1">
-                          <img src="images/faces/face4.jpg" alt="image" />
-                        </td>
-                        <td>
-                          Peter Meggik
-                        </td>
-                        <td>
-                          <div class="progress">
-                            <div class="progress-bar bg-primary" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                          </div>
-                        </td>
-                        <td>
-                          $ 77.99
-                        </td>
-                        <td>
-                          May 15, 2015
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="py-1">
-                          <img src="images/faces/face5.jpg" alt="image" />
-                        </td>
-                        <td>
-                          Edward
-                        </td>
-                        <td>
-                          <div class="progress">
-                            <div class="progress-bar bg-danger" role="progressbar" style="width: 35%" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"></div>
-                          </div>
-                        </td>
-                        <td>
-                          $ 160.25
-                        </td>
-                        <td>
-                          May 03, 2015
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="py-1">
-                          <img src="images/faces/face6.jpg" alt="image" />
-                        </td>
-                        <td>
-                          John Doe
-                        </td>
-                        <td>
-                          <div class="progress">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: 65%" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
-                          </div>
-                        </td>
-                        <td>
-                          $ 123.21
-                        </td>
-                        <td>
-                          April 05, 2015
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="py-1">
-                          <img src="images/faces/face7.jpg" alt="image" />
-                        </td>
-                        <td>
-                          Henry Tom
-                        </td>
-                        <td>
-                          <div class="progress">
-                            <div class="progress-bar bg-warning" role="progressbar" style="width: 20%" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"></div>
-                          </div>
-                        </td>
-                        <td>
-                          $ 150.00
-                        </td>
-                        <td>
-                          June 16, 2015
-                        </td>
-                      </tr>
+                      <?php if (!empty($servants)): ?>
+                        <?php foreach ($servants as $servant): ?>
+                          <tr>
+                            <td><?php echo htmlspecialchars($servant['name']); ?></td>
+                            <td><?php echo htmlspecialchars($servant['address'] ?: 'N/A'); ?></td>
+                            <td><?php echo htmlspecialchars($servant['age'] ?: 'N/A'); ?></td>
+                            <td>₹<?php echo htmlspecialchars($servant['amount'] ?: '0'); ?></td>
+                            <td><?php echo htmlspecialchars($servant['contact'] ?: 'N/A'); ?></td>
+                          </tr>
+                        <?php endforeach; ?>
+                      <?php else: ?>
+                        <tr>
+                          <td colspan="5">No servants found.</td>
+                        </tr>
+                      <?php endif; ?>
                     </tbody>
                   </table>
                 </div>

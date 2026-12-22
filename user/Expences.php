@@ -1,3 +1,18 @@
+<?php
+include("../database/connection.php");
+include("../session/session_start.php");
+include("../session/session_check.php");
+
+// Fetch all expenses
+$expenses_sql = "SELECT * FROM expenses ORDER BY date DESC";
+$expenses_result = mysqli_query($conn, $expenses_sql);
+
+// Calculate total
+$total_sql = "SELECT SUM(amount) AS total FROM expenses";
+$total_result = mysqli_query($conn, $total_sql);
+$total_row = mysqli_fetch_assoc($total_result);
+$total_expenses = $total_row['total'] ?: 0;
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -261,6 +276,7 @@
                       <thead>
                         <tr>
                           <th>User</th>
+                          <th>Description</th>
                           <th>Amount</th>
                           <th>Date</th>
                           <th>Status</th>
@@ -268,54 +284,30 @@
                         </tr>
                       </thead>
                       <tbody>
-                        <tr>
-                          <td>Patel om</td>
-                          <td class="font-weight-bold">400/-</td>
-                          <td>21 Sep 2018</td>
-                          <td class="font-weight-medium">
-                            <div class="badge badge-success">Completed</div>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>Pranjal patel</td>
-                          <td class="font-weight-bold">300/-</td>
-                          <td>13 Jun 2018</td>
-                          <td class="font-weight-medium">
-                            <div class="badge badge-success">Completed</div>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>rushi raval</td>
-                          <td class="font-weight-bold">551/-</td>
-                          <td>28 Sep 2018</td>
-                          <td class="font-weight-medium">
-                            <div class="badge badge-warning">Pending</div>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>rishit shah</td>
-                          <td class="font-weight-bold">500/-</td>
-                          <td>30 Jun 2018</td>
-                          <td class="font-weight-medium">
-                            <div class="badge badge-warning">Pending</div>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>Ajay raval</td>
-                          <td class="font-weight-bold">781/-</td>
-                          <td>01 Nov 2018</td>
-                          <td class="font-weight-medium">
-                            <div class="badge badge-danger">Cancelled</div>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td></td>
-                          <td></td>
-                          <td></td>
-                          <td></td>
-                          <td class="font-weight-bold">700/-</td>
-                        </tr>
-
+                        <?php
+                        if ($expenses_result && mysqli_num_rows($expenses_result) > 0) {
+                          while ($expense = mysqli_fetch_assoc($expenses_result)) {
+                            echo "<tr>";
+                            echo "<td>" . htmlspecialchars($expense['payee']) . "</td>";
+                            echo "<td>" . htmlspecialchars($expense['description']) . "</td>";
+                            echo "<td class='font-weight-bold'>" . htmlspecialchars($expense['amount']) . "/-</td>";
+                            echo "<td>" . htmlspecialchars($expense['date']) . "</td>";
+                            echo "<td class='font-weight-medium'><div class='badge badge-success'>" . htmlspecialchars($expense['category']) . "</div></td>";
+                            echo "</tr>";
+                          }
+                          // Total row
+                          echo "<tr>";
+                          echo "<td></td>";
+                          echo "<td></td>";
+                          echo "<td></td>";
+                          echo "<td></td>";
+                          echo "<td></td>";
+                          echo "<td class='font-weight-bold'>" . htmlspecialchars($total_expenses) . "/-</td>";
+                          echo "</tr>";
+                        } else {
+                          echo "<tr><td colspan='6'>No expenses found.</td></tr>";
+                        }
+                        ?>
                       </tbody>
                     </table>
                   </div>

@@ -7,6 +7,10 @@ include("../session/session_check.php");
 if (isset($_GET['action'], $_GET['id']) && $_GET['action'] == 'delete') {
   $id = $_GET['id'];
   
+  // Delete dependent vote records first to satisfy foreign key constraints
+  $sql_votes = "DELETE FROM votes WHERE user_id = $id";
+  $conn->query($sql_votes);
+  
   // SQL query to delete from user table
   $sql_user = "DELETE FROM user WHERE id = $id";
   $result_user = $conn->query($sql_user);

@@ -429,6 +429,7 @@ include("../session/session_check.php");
                           <th>Description</th>
                           <th>Date</th>
                           <th>Published By</th>
+                          <th>Actions</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -442,10 +443,11 @@ include("../session/session_check.php");
                             echo "<td style='max-width: 400px; white-space: normal;'>" . nl2br(htmlspecialchars($notice['description'])) . "</td>";
                             echo "<td>" . htmlspecialchars($notice['created_at']) . "</td>";
                             echo "<td>" . htmlspecialchars($notice['added_by']) . "</td>";
+                            echo "<td><a href='action_delete_notice.php?id=" . $notice['id'] . "' onclick='return confirm(\"Are you sure you want to delete this notice?\")' class='btn btn-danger btn-sm'>Delete</a></td>";
                             echo "</tr>";
                           }
                         } else {
-                          echo "<tr><td colspan='4'>No notices available.</td></tr>";
+                          echo "<tr><td colspan='5'>No notices available.</td></tr>";
                         }
                         ?>
                       </tbody>
